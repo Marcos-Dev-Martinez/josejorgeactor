@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{ L }}">
+<head>
+<meta charset="utf-8">
+<title>Jose Jorge – CV</title>
+<style>
+@font-face{font-family:D;src:url("{{ fonts.bs9 }}") format("woff2");font-weight:900}
+@font-face{font-family:D;src:url("{{ fonts.bs7 }}") format("woff2");font-weight:700}
+@font-face{font-family:H;src:url("{{ fonts.i4 }}") format("woff2");font-weight:400}
+@font-face{font-family:H;src:url("{{ fonts.i6 }}") format("woff2");font-weight:600}
+@font-face{font-family:H;src:url("{{ fonts.i7 }}") format("woff2");font-weight:700}
+@font-face{font-family:B;src:url("{{ fonts.bi }}") format("woff2");font-weight:400 900;font-style:italic}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:210mm;height:297mm;font:400 8.6pt/1.42 H,sans-serif;color:#141012;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{display:grid;grid-template-columns:52mm 1fr;gap:0;background:#110c0e;color:#efe6d8}
+.top img{width:52mm;height:54mm;object-fit:cover;object-position:50% 12%;display:block;filter:grayscale(1) contrast(1.15)}
+.id{padding:8mm 12mm 6mm 9mm;display:flex;flex-direction:column}
+h1{font:900 44pt/0.86 D,sans-serif;margin:0;letter-spacing:.01em;color:#e2c27f}
+.tag{font:italic 500 11.5pt/1.3 B,serif;margin:3mm 0 0;color:#efe6d8}
+.contact{margin-top:auto;font-size:8.4pt;line-height:1.5}
+.contact b{font-weight:700;color:#e2c27f}
+.body{display:grid;grid-template-columns:52mm 1fr;height:243mm;overflow:hidden}
+.side{background:#f4eee3;padding:7mm 6mm 8mm 7mm}
+.main{padding:6mm 12mm 12mm 9mm}
+h2{font:900 13.5pt/1.1 D,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 1.5mm;padding-top:3.2mm;color:#8a6a2a}
+h2:first-child{padding-top:0}
+dl{margin:0}
+dl div{padding:1.4mm 0;border-top:.3mm solid rgba(20,16,18,.16)}
+dt{color:#5a5048;font-size:7.6pt}
+dd{margin:0;font-weight:600}
+ul{margin:0;padding:0;list-style:none}
+.side li{padding:1.3mm 0;border-top:.3mm solid rgba(20,16,18,.16)}
+table{width:100%;border-collapse:collapse}
+td{padding:1.25mm 0;border-top:.3mm solid rgba(20,16,18,.16);vertical-align:top}
+td.y{width:11mm;color:#5a5048}
+td.r{text-align:right;width:40mm}
+cite{font:italic 500 10.5pt/1.2 B,serif}
+.k{color:#5a5048;font-size:7.8pt}
+.note{color:#5a5048;font-size:7.6pt}
+.fine{color:#5a5048;font-size:7.6pt;margin:2mm 0 0}
+.foot{position:absolute;left:61mm;right:12mm;top:288mm;font-size:7.6pt;color:#5a5048;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="{{ img }}/largo-2-960.jpg" alt="">
+  <div class="id">
+    <h1>JOSE JORGE</h1>
+    <p class="tag">{{ d.tagline[L] }}</p>
+    <div class="contact">
+      <div><b>{{ d.agencia.label[L] }}:</b> {{ d.agencia.name }} · {{ d.agencia.email }} · {{ d.agencia.phone }}</div>
+      {% if d.directo.email %}<div><b>{{ 'Directo' if L == 'es' else 'Direct' }}:</b> {{ d.directo.email }}{% if d.directo.whatsapp %} · {{ d.directo.whatsapp }}{% endif %}</div>{% endif %}
+      <div><b>{{ 'Videobook' if L == 'es' else 'Showreel' }}:</b> {{ d.links.videobook_youtube | replace('https://www.','') }}</div>
+      <div><b>Web:</b> {{ d.site_url | replace('https://','') }}{% if L == 'en' %}/en{% endif %} · <b>IMDb:</b> {{ d.links.imdb | replace('https://www.','') }}</div>
+    </div>
+  </div>
+</div>
+<div class="body">
+  <aside class="side">
+    <h2>{{ T.ficha_label }}</h2>
+    <dl>{% for f in d.ficha %}<div><dt>{{ f[L][0] }}</dt><dd>{{ f[L][1] }}</dd></div>{% endfor %}</dl>
+    <h2>{{ 'Habilidades' if L == 'es' else 'Skills' }}</h2>
+    <dl>{% for s in d.habilidades %}<div><dt>{{ s[L][0] }}</dt><dd>{{ s[L][1] }}</dd></div>{% endfor %}</dl>
+  </aside>
+  <main class="main">
+    {% for cat, label in [('cine', T.f_cine), ('teatro', T.f_teatro), ('radio', T.f_radio)] %}
+    <h2>{{ label }}</h2>
+    <table>
+    {% for c in d.credits | selectattr('cat', 'equalto', cat) | sort(attribute='year', reverse=True) %}
+      <tr>
+        <td class="y">{{ c.year or '' }}</td>
+        <td><cite>{{ c.title }}</cite><br><span class="k">{{ c.kind[L] }}{% if c.status %}, {{ c.status[L] }}{% endif %}</span>{% if c.note_short %}<br><span class="note">{{ c.note_short[L] }}</span>{% endif %}</td>
+        <td class="r">{% if c.role %}<b>{{ c.role[L] if c.role is mapping else c.role }}</b><br>{% endif %}{% if c.roletype %}{{ c.roletype[L] }}{% endif %}{% if c.director %}<br>{{ T.dir }} {{ c.director }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </table>
+    {% endfor %}
+    <h2>{{ T.training_title }}</h2>
+    <ul>{% for f in d.formacion %}<li style="padding:1.2mm 0;border-top:.3mm solid rgba(20,16,18,.16)">{{ f[L] }}</li>{% endfor %}
+      <li style="padding:1.2mm 0;border-top:.3mm solid rgba(20,16,18,.16)">{{ T.casting_training }}: {{ d.entrenamiento_casting | join(', ') }}</li></ul>
+    
+  </main>
+</div>
+
+</body>
+</html>

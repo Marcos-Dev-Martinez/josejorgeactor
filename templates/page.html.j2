@@ -1,0 +1,349 @@
+{%- macro laurel(cls="") -%}<svg class="lau{{ " " ~ cls if cls }}" viewBox="0 0 34 80" aria-hidden="true" fill="currentColor"><path d="M30 78 C14 68 8 44 14 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="14" cy="6" rx="3.6" ry="7"/><ellipse cx="8" cy="15" rx="4.6" ry="8.4" transform="rotate(-28 8 15)"/><ellipse cx="6" cy="29" rx="4.6" ry="8.4" transform="rotate(-12 6 29)"/><ellipse cx="6" cy="43" rx="4.6" ry="8.4" transform="rotate(4 6 43)"/><ellipse cx="9" cy="57" rx="4.6" ry="8.4" transform="rotate(24 9 57)"/><ellipse cx="16" cy="68" rx="4.6" ry="8.4" transform="rotate(50 16 68)"/><ellipse cx="18" cy="23" rx="3.4" ry="6.6" transform="rotate(32 18 23)"/><ellipse cx="16" cy="37" rx="3.4" ry="6.6" transform="rotate(22 16 37)"/><ellipse cx="17" cy="51" rx="3.4" ry="6.6" transform="rotate(32 17 51)"/><ellipse cx="23" cy="63" rx="3.4" ry="6.6" transform="rotate(58 23 63)"/></svg>{%- endmacro -%}
+{%- macro pic(key, sizes, alt, cls="", eager=False, w=None, h=None) -%}
+{%- set m = M[key] -%}
+{%- set last = m.sizes[-1] -%}
+<picture>
+{% if not preview %}<source type="image/avif" srcset="{% for s in m.sizes %}{{ base }}img/{{ key }}-{{ s[0] }}.avif {{ s[0] }}w{{ ", " if not loop.last }}{% endfor %}" sizes="{{ sizes }}">{% endif %}
+<img src="{{ base }}img/{{ key }}-{{ m.sizes[-1][0] if m.sizes|length < 3 else m.sizes[1][0] }}.jpg" srcset="{% for s in m.sizes %}{{ base }}img/{{ key }}-{{ s[0] }}.jpg {{ s[0] }}w{{ ", " if not loop.last }}{% endfor %}" sizes="{{ sizes }}" width="{{ w or last[0] }}" height="{{ h or last[1] }}" alt="{{ alt }}"{% if cls %} class="{{ cls }}"{% endif %}{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+</picture>
+{%- endmacro -%}
+{%- macro vcard(v, size) -%}
+<a class="vcard vcard--{{ size }}" href="https://www.youtube.com/watch?v={{ v.yt }}" data-yt="{{ v.yt }}" data-title="{{ v.title }}" aria-label="{{ T.play }}: {{ v.title }}">
+  {{ pic(v.img, "(max-width: 760px) 100vw, " ~ ("860px" if size == "main" else "430px"), "", "vcard__img") }}
+  <span class="vcard__scrim" aria-hidden="true"></span>
+  {%- if v.badge or v.nuevo %}<span class="vcard__tags">{% if v.nuevo %}<span class="tag tag--new">{{ T.nuevo }}</span>{% endif %}{% if v.badge %}<span class="tag">{{ v.badge }}</span>{% endif %}</span>{% endif %}
+  <span class="vcard__foot">
+    <span class="vcard__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg></span>
+    <span class="vcard__txt"><span class="vcard__title">{{ v.title }}</span><span class="vcard__meta">{{ v.meta }}</span></span>
+  </span>
+</a>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ L }}" data-modo="drama"{% if preview %} data-preview{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var q=new URLSearchParams(location.search).get("modo"),s=localStorage.getItem("jj-modo"),m=q||(location.hash==="#comedia"?"comedia":"")||s;if(m==="comedia"||m==="comedy"){document.documentElement.setAttribute("data-modo","comedia")}}catch(e){}})();</script>
+<title>{{ T.title }}</title>
+{% if preview %}<meta name="claude:search" content="Vista previa de la web oficial del actor Jose Jorge: portada con su nombre en grande, cambio entre modo drama (negro y dorado, fotos en blanco y negro) y modo comedia (negro, amarillo y fucsia de Bugueados). Incluye vídeos, book de fotos, premios, trayectoria en cifras, preguntas para producción y contacto. Es una web de actor tipo cartel de cine.">{% endif %}
+<meta name="description" content="{{ T.description }}">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="es" href="{{ d.site_url }}/">
+<link rel="alternate" hreflang="en" href="{{ d.site_url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ d.site_url }}/">
+<meta name="theme-color" content="#110c0e">
+<meta name="author" content="Jose Jorge">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Jose Jorge">
+<meta property="og:title" content="{{ T.og_title }}">
+<meta property="og:description" content="{{ T.og_description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ d.site_url }}/img/og-{{ L }}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ T.og_alt }}">
+<meta property="og:locale" content="{{ 'es_ES' if L == 'es' else 'en_GB' }}">
+<meta property="profile:first_name" content="Jose">
+<meta property="profile:last_name" content="Jorge">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ base }}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ base }}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ base }}apple-touch-icon.png">
+<link rel="preload" href="{{ base }}fonts/bigshoulders-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base }}fonts/instrument-400.woff2" as="font" type="font/woff2" crossorigin>
+{% if not preview %}<link rel="preload" as="image" type="image/avif" imagesrcset="{% for s in M.hero.sizes %}{{ base }}img/hero-{{ s[0] }}.avif {{ s[0] }}w{{ ", " if not loop.last }}{% endfor %}" imagesizes="(max-width: 760px) 100vw, 56vw">{% endif %}
+<style>{{ css }}</style>
+</head>
+<body>
+<a class="skip" href="#main">{{ T.skip }}</a>
+{% if preview %}<p class="preview-note">{{ T.preview_note }}</p>{% endif %}
+
+<header class="top">
+  <a class="top__name" href="#inicio">JOSE JORGE</a>
+  <div class="modo" role="group" aria-label="{{ T.modo_label }}">
+    <button type="button" data-set-modo="drama" aria-pressed="true">{{ T.modo_drama }}</button>
+    <button type="button" data-set-modo="comedia" aria-pressed="false">{{ T.modo_comedia }}</button>
+  </div>
+  <nav class="top__nav" aria-label="{{ T.nav_label }}">
+    <a href="#videos">{{ T.nav_videos }}</a>
+    <a href="#book">{{ T.nav_book }}</a>
+    <a href="#trayectoria">{{ T.nav_cv }}</a>
+    <a href="#contratar">{{ T.nav_contact }}</a>
+    <span class="live"><span class="live__dot" aria-hidden="true"></span>{{ T.live }}</span>
+    <a class="top__lang" href="{{ other_url }}" hreflang="{{ 'en' if L == 'es' else 'es' }}" lang="{{ 'en' if L == 'es' else 'es' }}">{{ T.other_lang_short }}</a>
+  </nav>
+</header>
+
+<main id="main">
+<section id="inicio" class="hero" aria-label="{{ T.hero_label }}">
+  <div class="hero--drama solo-drama">
+    {{ pic("hero", "(max-width: 760px) 100vw, 56vw", T.hero_alt, "hero__img", eager=True) }}
+    <span class="hero__shade" aria-hidden="true"></span>
+    <div class="wrap hero__wrap">
+      <div class="hero__txt">
+        <p class="k hero__kicker">{{ T.hero_kicker_drama }}</p>
+        <h1 class="hero__name">JOSE<br>JORGE</h1>
+        <div class="hero__bill">
+          <p class="hero__now"><a class="hero__aw" href="#premios" title="{{ T.hero_awards_title }}">{{ laurel() }}<span>{{ T.hero_awards.format(n=C.n_premios_txt) }}</span>{{ laurel("lau--r") }}</a><span class="vh">, </span><span class="hero__rest">{{ d.rodando.texto[L] }}</span></p>
+        </div>
+        <div class="ctas">
+          <a class="btn btn--acc" href="https://www.youtube.com/watch?v={{ d.videobook.youtube }}" data-yt="{{ d.videobook.youtube }}" data-title="{{ T.reel_iframe_title }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="currentColor"/></svg>{{ T.cta_reel }}</a>
+          <a class="btn btn--line" href="{{ base }}descargas/kit-casting-jose-jorge.zip" download data-track="kit">{{ T.cta_kit }}</a>
+          <a class="btn btn--text" href="#contratar">{{ T.cta_contact }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero--comedia solo-comedia">
+    <div class="wrap hero__grid">
+      <div class="hero__txt">
+        <p class="k hero__kicker">{{ T.hero_kicker_comedia }}</p>
+        <h1 class="hero__name hero__name--c">JOSE<br>JORGE</h1>
+        <div class="hero__rep">
+          <p>{{ T.es_el_reportero }}</p>
+          <picture>{% if not preview %}<source type="image/avif" srcset="{{ base }}img/bug-logo-520.avif 520w, {{ base }}img/bug-logo-{{ M['bug-logo'].sizes[-1][0] }}.avif {{ M['bug-logo'].sizes[-1][0] }}w" sizes="420px">{% endif %}<img class="hero__logo" src="{{ base }}img/bug-logo-520.webp" srcset="{{ base }}img/bug-logo-520.webp 520w, {{ base }}img/bug-logo-{{ M['bug-logo'].sizes[-1][0] }}.webp {{ M['bug-logo'].sizes[-1][0] }}w" sizes="420px" width="520" height="{{ M['bug-logo'].sizes[0][1] }}" alt="Bugueados Podcast" loading="lazy" decoding="async"></picture>
+        </div>
+        <p class="hero__lead">{{ T.hero_lead_comedia }}</p>
+        <div class="ctas">
+          <a class="btn btn--acc" href="#bugueados"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="currentColor"/></svg>{{ T.cta_bug }}</a>
+          <a class="btn btn--line" href="#contratar">{{ T.cta_brand }}</a>
+          <a class="btn btn--text" href="{{ base }}descargas/kit-casting-jose-jorge.zip" download data-track="kit">{{ T.cta_kit_short }}</a>
+        </div>
+      </div>
+      <div class="hero__art">
+        {{ pic("bug-sticker", "(max-width: 760px) 300px, 540px", T.sticker_alt, "hero__sticker") }}
+        <a class="pcard" href="https://www.youtube.com/watch?v={{ C.hero_card.yt }}" data-yt="{{ C.hero_card.yt }}" data-title="{{ C.hero_card.title }}">
+          {{ pic(C.hero_card.img, "310px", T.pcard_alt, "pcard__img") }}
+          <span class="pcard__t" lang="es">{{ C.hero_card.title }}</span>
+          <span class="pcard__s">{{ T.pcard_watch }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {%- for rep in [1, 2] %}<span class="solo-drama">{% for w in T.ticker_drama %}<span>{{ w }}</span><span>✦</span>{% endfor %}</span><span class="solo-comedia">{% for w in C.ticker_comedia %}<span>{{ w }}</span><span>✦</span>{% endfor %}</span>{% endfor -%}
+  </div>
+</div>
+
+<section class="wrap ficha" aria-label="{{ T.ficha_label }}">
+  <dl class="ficha__grid">
+    {% for f in T.ficha_corta %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<section id="videos" class="wrap sec" aria-labelledby="t-videos">
+  <div class="sec__head">
+    <h2 id="t-videos" class="h2">{{ T.videos_title }}</h2>
+    <p class="k sec__sub"><span class="solo-drama">{{ T.videos_sub_drama }}</span><span class="solo-comedia">{{ T.videos_sub_comedia }}</span></p>
+  </div>
+  {% for cat in ["drama", "comedia"] %}{% set g = C.vids[cat] %}
+  <div class="solo-{{ cat }}">
+    <div class="vtop">
+      {{ vcard(g.main, "main") }}
+      {% for v in g.side %}{{ vcard(v, "side") }}{% endfor %}
+    </div>
+    <div class="vrow">
+      {% for v in g.row %}{{ vcard(v, "row") }}{% endfor %}
+      {% if cat == "comedia" and C.more_count > 0 %}
+      <a class="vmore" href="#bugueados"><span class="vmore__n">+{{ C.more_count }}</span><span class="vmore__t">{{ T.more_videos }}</span><span class="vmore__s">{{ T.more_videos_sub }}</span></a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="book" class="wrap sec" aria-labelledby="t-book">
+  <div class="sec__head">
+    <h2 id="t-book" class="h2">{{ T.book_title }}</h2>
+    <p class="k sec__sub">{{ T.book_sub }}</p>
+  </div>
+  <div class="book">
+    {% for p in d.photos %}
+    <a class="book__item" href="{{ base }}descargas/jose-jorge-{{ p.id }}.jpg" data-full="{{ base }}img/{{ p.id }}-1440.jpg" data-alt="{{ p.alt[L] }}">
+      {{ pic(p.id, "(max-width: 760px) 50vw, 25vw", p.alt[L]) }}
+    </a>
+    {% endfor %}
+    <a class="book__kit" href="{{ base }}descargas/kit-casting-jose-jorge.zip" download data-track="kit">
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="book__kitt">{{ T.cta_kit }}</span>
+      <span class="book__kits">{{ T.kit_contents }}</span>
+    </a>
+  </div>
+</section>
+
+<section id="bugueados" class="bug" aria-labelledby="t-bug">
+  <div class="wrap">
+    <div class="bug__top">
+      <div class="bug__brand">
+        <picture>{% if not preview %}<source type="image/avif" srcset="{{ base }}img/bug-logo-520.avif 520w, {{ base }}img/bug-logo-{{ M['bug-logo'].sizes[-1][0] }}.avif {{ M['bug-logo'].sizes[-1][0] }}w" sizes="(max-width: 760px) 90vw, 520px">{% endif %}<img class="bug__logo" src="{{ base }}img/bug-logo-520.webp" srcset="{{ base }}img/bug-logo-520.webp 520w, {{ base }}img/bug-logo-{{ M['bug-logo'].sizes[-1][0] }}.webp {{ M['bug-logo'].sizes[-1][0] }}w" sizes="(max-width: 760px) 90vw, 520px" width="520" height="{{ M['bug-logo'].sizes[0][1] }}" alt="Bugueados Podcast" loading="lazy" decoding="async"></picture>
+        <p>{{ T.bug_note }}</p>
+      </div>
+      <div class="bug__txt">
+        <h2 id="t-bug" class="h2">{{ T.bug_title_up }}</h2>
+        <p>{{ T.bug_lead2 }}</p>
+        <ul class="chips">
+          <li class="chip chip--y">{{ T.bug_count.format(n=C.total_ep) }}</li>
+          <li class="chip chip--p">{{ T.bug_chip2 }}</li>
+          <li class="chip chip--o">{{ T.bug_chip3 }}</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn--y" href="#contratar">{{ T.cta_brand }}</a>
+          <a class="btn btn--w" href="{{ d.bugueados.url }}" rel="noopener">{{ T.bug_youtube }}</a>
+        </div>
+      </div>
+    </div>
+    <ul class="wall" aria-label="{{ T.wall_label }}">
+      {% for e in C.episodes %}
+      <li>
+        <a class="ep ep--{{ loop.cycle('y', 'p') }}" href="https://www.youtube.com/watch?v={{ e.yt }}" data-yt="{{ e.yt }}" data-title="{{ e.title }}">
+          <span class="ep__media">{{ pic(e.img, "(max-width: 760px) 70vw, 240px", "") }}<span class="ep__dur">{{ e.dur }}</span>{% if e.nuevo %}<span class="ep__new">{{ T.nuevo }}</span>{% endif %}</span>
+          <span class="ep__body"><time class="ep__date" datetime="{{ e.date }}">{{ e.date_txt }}</time><span class="ep__t" lang="es">{{ e.title }}</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="bug__all"><a href="{{ d.bugueados.url }}/videos" rel="noopener">{{ T.bug_all.format(n=C.total_ep) }}</a></p>
+  </div>
+</section>
+
+<section id="premios" class="wrap sec" aria-labelledby="t-premios">
+  <div class="sec__head">
+    <h2 id="t-premios" class="h2">{{ T.awards_title }}</h2>
+    <p class="k sec__sub">{{ T.awards_sub.format(n=C.n_premios_txt) }}</p>
+  </div>
+  <ul class="laurels">
+    {% for p in d.premios %}
+    <li class="laurel">
+      <div class="laurel__row">
+        <svg class="laurel__b" width="30" height="55" viewBox="0 0 44 80" aria-hidden="true"><path d="M38 76 C14 66 6 44 10 6" fill="none" stroke="currentColor" stroke-width="2.5"/><ellipse cx="12" cy="18" rx="4.5" ry="9" transform="rotate(-25 12 18)" fill="currentColor"/><ellipse cx="9" cy="34" rx="4.5" ry="9" transform="rotate(-10 9 34)" fill="currentColor"/><ellipse cx="12" cy="50" rx="4.5" ry="9" transform="rotate(15 12 50)" fill="currentColor"/><ellipse cx="22" cy="64" rx="4.5" ry="9" transform="rotate(40 22 64)" fill="currentColor"/></svg>
+        <p class="laurel__a">{{ p.award[L] }}</p>
+        <svg class="laurel__b laurel__b--r" width="30" height="55" viewBox="0 0 44 80" aria-hidden="true"><path d="M38 76 C14 66 6 44 10 6" fill="none" stroke="currentColor" stroke-width="2.5"/><ellipse cx="12" cy="18" rx="4.5" ry="9" transform="rotate(-25 12 18)" fill="currentColor"/><ellipse cx="9" cy="34" rx="4.5" ry="9" transform="rotate(-10 9 34)" fill="currentColor"/><ellipse cx="12" cy="50" rx="4.5" ry="9" transform="rotate(15 12 50)" fill="currentColor"/><ellipse cx="22" cy="64" rx="4.5" ry="9" transform="rotate(40 22 64)" fill="currentColor"/></svg>
+      </div>
+      <p class="laurel__f">{{ p.fest }}, {{ p.pais[L] }}</p>
+      <p class="laurel__film r"><cite>{{ p.film }}</cite></p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="sec__note">{{ d.selecciones[L] }}</p>
+</section>
+
+<section id="trayectoria" class="sec tray" aria-labelledby="t-tray">
+  <div class="wrap">
+    <h2 id="t-tray" class="h2 tray__h">{{ T.cv_title_up }}</h2>
+    <ul class="cifras">
+      {% for c in C.cifras %}<li><span class="cifras__n">{{ c[0] }}</span><span class="cifras__l r">{{ c[1] }}</span></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__row marquee__row--a">{% for rep in [1, 2] %}{% for t in C.fila1 %}<span>{{ t }}</span><span>✦</span>{% endfor %}{% endfor %}</div>
+    <div class="marquee__row marquee__row--b">{% for rep in [1, 2] %}{% for t in C.fila2 %}<span>{{ t }}</span><span>✦</span>{% endfor %}{% endfor %}</div>
+  </div>
+  <div class="wrap">
+    <div class="cols">
+      {% for col in C.columnas %}
+      <div>
+        <h3 class="cols__h">{{ col.titulo }}</h3>
+        <ul class="cols__list">
+          {% for i in col.lista %}<li><span><span class="cols__t">{{ i.t }}</span><span class="cols__r r">{{ i.r }}</span></span><span class="cols__y">{{ i.y }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="forma">
+      <h3 class="cols__h">{{ T.training_title_up }}</h3>
+      <ul class="forma__list">{% for f in d.formacion %}<li>{{ f[L] }}</li>{% endfor %}</ul>
+      <p class="forma__cast"><span class="r">{{ T.casting_training }}:</span> {{ d.entrenamiento_casting|join(", ") }}.</p>
+    </div>
+    <p class="links">
+      <a href="{{ base }}descargas/cv-jose-jorge-{{ L }}.pdf" data-track="cv">{{ T.cv_pdf }}</a>
+      <a href="{{ d.links.imdb }}" rel="noopener">{{ T.imdb }}</a>
+    </p>
+  </div>
+</section>
+
+<section id="sobre" class="wrap sec" aria-labelledby="t-sobre">
+  <h2 id="t-sobre" class="h2">{{ T.about_title_up }}</h2>
+  <div class="sobre">
+    <div class="sobre__bio">{% for p in T.bio %}<p>{{ p }}</p>{% endfor %}</div>
+    <ul class="pilares">
+      <li><h3 class="k">{{ T.craft_psy_t }}</h3><p>{{ T.craft_psy }}</p></li>
+      <li><h3 class="k">{{ T.craft_music_t }}</h3><p>{{ T.craft_music }}</p></li>
+      <li><h3 class="k">{{ T.craft_range_t }}</h3><p>{{ T.craft_range }}</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="antes-de-llamar" class="wrap sec" aria-labelledby="t-faq">
+  <div class="sec__head sec__head--rule">
+    <h2 id="t-faq" class="h2 h2--m">{{ T.faq_title_up }}</h2>
+  </div>
+  <div class="faq">
+    {% for q, a in T.faq %}<div class="faq__i"><h3 class="k faq__q">{{ q }}</h3><p>{{ a }}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section id="contratar" class="wrap sec sec--last" aria-labelledby="t-contratar">
+  <h2 id="t-contratar" class="h2 h2--xl">{{ T.contact_title_up }}</h2>
+  <div class="hire">
+    <div class="hire__b hire__b--fill">
+      <h3 class="hire__h">{{ T.via_fiction_up }}</h3>
+      <p>{{ d.agencia.name }}, {{ d.agencia.label[L]|lower }}</p>
+      <p class="hire__mail"><a href="mailto:{{ d.agencia.email }}?subject={{ T.mail_subject|urlencode }}" data-track="mail-agencia">{{ d.agencia.email|replace("@", "@​") }}</a></p>
+      <p><a href="tel:{{ d.agencia.phone_href }}" data-track="tel-agencia">{{ T.phone }} {{ d.agencia.phone }}</a></p>
+      <details class="selftape">
+        <summary class="btn btn--inv">{{ T.selftape_cta }} ({{ T.selftape_time_short }})</summary>
+        <form data-to="{{ d.agencia.email }}" data-subject="{{ T.st_subject }}" data-body="{{ T.st_body }}">
+          <label>{{ T.st_project }}<input name="proyecto" required autocomplete="off"></label>
+          <label>{{ T.st_role }}<input name="personaje" autocomplete="off"></label>
+          <label>{{ T.st_deadline }}<input name="fecha" placeholder="{{ T.st_deadline_ph }}" autocomplete="off"></label>
+          <label>{{ T.st_from }}<input name="casting" autocomplete="organization"></label>
+          <button class="btn btn--inv" type="submit">{{ T.st_send }}</button>
+          <p class="selftape__hint">{{ T.st_hint }}</p>
+        </form>
+      </details>
+    </div>
+    <div class="hire__b">
+      <h3 class="hire__h">{{ T.via_brands_up }}</h3>
+      <p class="hire__who">{{ T.via_brands_who }}</p>
+      <p class="hire__mail"><a href="mailto:{{ d.directo.email }}?subject={{ T.mail_subject_brands|urlencode }}" data-track="mail-directo">{{ d.directo.email|replace("@", "@​") }}</a></p>
+      <p>WhatsApp {{ d.directo.whatsapp }}</p>
+      <a class="btn btn--line" href="https://wa.me/{{ d.directo.whatsapp|replace('+', '')|replace(' ', '') }}?text={{ T.wa_text|urlencode }}" rel="noopener" data-track="whatsapp">{{ T.wa_cta }}</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>{{ T.footer_line }}</p>
+    <p class="foot__links"><a href="{{ d.links.imdb }}" rel="noopener">IMDb</a><a href="{{ d.links.instagram }}" rel="noopener">Instagram</a><a href="{{ d.bugueados.url }}" rel="noopener">YouTube</a><a href="{{ d.links.bugueados_instagram }}" rel="noopener">Bugueados</a><a href="{{ other_url }}" hreflang="{{ 'en' if L == 'es' else 'es' }}" lang="{{ 'en' if L == 'es' else 'es' }}">{{ T.other_lang }}</a></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="{{ T.dock_label }}">
+  <a href="#videos">{{ T.nav_videos }}</a>
+  <a href="#book">{{ T.nav_book }}</a>
+  <a class="dock__cta" href="#contratar">{{ T.nav_contact }}</a>
+</nav>
+
+<dialog class="player" aria-label="{{ T.player_label }}">
+  <div class="player__bar"><p class="player__t"></p><a class="player__yt" href="#" rel="noopener">{{ T.open_youtube }}</a><button type="button" class="player__x" aria-label="{{ T.close }}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
+  <div class="player__box"></div>
+</dialog>
+
+<dialog class="visor" aria-label="{{ T.viewer_label }}">
+  <figure class="visor__fig"><img src="" alt=""></figure>
+  <div class="visor__bar">
+    <button type="button" class="visor__prev">{{ T.prev }}</button>
+    <a class="visor__dl btn btn--acc" href="#" download>{{ T.viewer_download }}</a>
+    <button type="button" class="visor__next">{{ T.next }}</button>
+    <button type="button" class="visor__close">{{ T.close }}</button>
+  </div>
+</dialog>
+<script>{{ js }}</script>
+<script type="application/ld+json">{{ jsonld }}</script>
+</body>
+</html>

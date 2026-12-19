@@ -1,0 +1,25 @@
+# La vista previa para Claude y los temporales de montar la web
+preview/
+build-tmp/
+__pycache__/
+*.pyc
+
+# Dependencias, si algún día las usas
+node_modules/
+
+# Basura del sistema operativo
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Restos de la primera versión (antes de pasar a GitHub Pages)
+public/
+para-github/
+firebase.json
+.firebaserc

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ L }}">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:D;src:url("{{ fonts.bs9 }}") format("woff2");font-weight:900}
+@font-face{font-family:H;src:url("{{ fonts.i6 }}") format("woff2");font-weight:600}
+@font-face{font-family:B;src:url("{{ fonts.bi }}") format("woff2");font-weight:400 900;font-style:italic}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#110c0e;color:#efe6d8;position:relative;font-family:H,sans-serif}
+.photo{position:absolute;right:0;top:0;width:660px;height:630px;object-fit:cover;object-position:50% 18%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%)}
+.txt{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
+.k{font:italic 500 34px/1.15 B,serif;color:#e2c27f;margin:0 0 18px}
+h1{font:900 196px/.8 D,sans-serif;margin:0;letter-spacing:-.01em}
+.meta{font:600 23px/1.35 H,sans-serif;color:#cfc4b5;margin-top:30px;max-width:520px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:#e2c27f}
+</style>
+</head>
+<body>
+<img class="photo" src="{{ img }}/hero-1400.jpg" alt="">
+<div class="txt">
+  <p class="k">{{ 'Actor de drama y comedia' if L == 'es' else 'Actor for drama and comedy' }}</p>
+  <h1>JOSE<br>JORGE</h1>
+  <p class="meta">{{ 'Valencia, España. Español, valenciano e inglés. Rodando dos largometrajes.' if L == 'es' else 'Valencia, Spain. Spanish, Valencian and English. Shooting two feature films.' }}</p>
+</div>
+<div class="bar"></div>
+</body>
+</html>
