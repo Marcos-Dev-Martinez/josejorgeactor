@@ -1,956 +1,956 @@
 {
- "_nota": "Todos los datos de la web viven aquí. Para añadir un vídeo, una foto o un episodio, añade una entrada y ejecuta: python3 build.py. Los episodios del canal de Bugueados se añaden solos con tools/sync_youtube.py.",
- "site_url": "https://josejorgeactor.com",
- "name": "Jose Jorge",
- "alternate_names": [
-  "José Jorge"
- ],
- "updated": "2026-12-24",
- "ahora": {
-  "es": "Rodando dos largometrajes y varios cortos, y disponible para nuevos proyectos.",
-  "en": "Shooting two feature films and several shorts, and available for new projects."
- },
- "tagline": {
-  "es": "Actor de drama y comedia. Psicólogo de formación y músico de oficio.",
-  "en": "Actor for drama and comedy. Trained in psychology, a musician by craft."
- },
- "subline": {
-  "es": "Vive en Valencia y trabaja como local en toda España.",
-  "en": "Based in Valencia, Spain. Works as a local hire anywhere in Spain."
- },
- "ficha": [
-  {
-   "es": [
-    "Edad de juego",
-    "25 a 35 años"
-   ],
-   "en": [
-    "Playing age",
-    "25 to 35"
-   ]
+  "_nota": "Todos los datos de la web viven aquí. Para añadir un vídeo, una foto o un episodio, añade una entrada y ejecuta: python3 build.py. Los episodios del canal de Bugueados se añaden solos con tools/sync_youtube.py.",
+  "site_url": "https://josejorgeactor.com",
+  "name": "Jose Jorge",
+  "alternate_names": [
+    "José Jorge"
+  ],
+  "updated": "2026-12-24",
+  "ahora": {
+    "es": "Rodando dos largometrajes y varios cortos, y disponible para nuevos proyectos.",
+    "en": "Shooting two feature films and several shorts, and available for new projects."
   },
-  {
-   "es": [
-    "Altura",
-    "1,80 m"
-   ],
-   "en": [
-    "Height",
-    "1.80 m (5′11″)"
-   ]
+  "tagline": {
+    "es": "Actor de drama y comedia. Psicólogo de formación y músico de oficio.",
+    "en": "Actor for drama and comedy. Trained in psychology, a musician by craft."
   },
-  {
-   "es": [
-    "Ojos y pelo",
-    "Marrones. Castaño, largo"
-   ],
-   "en": [
-    "Eyes and hair",
-    "Brown. Brown, long"
-   ]
+  "subline": {
+    "es": "Vive en Valencia y trabaja como local en toda España.",
+    "en": "Based in Valencia, Spain. Works as a local hire anywhere in Spain."
   },
-  {
-   "es": [
-    "Vive en",
-    "Valencia. Trabaja como local en toda España"
-   ],
-   "en": [
-    "Based in",
-    "Valencia. Local hire anywhere in Spain"
-   ]
+  "ficha": [
+    {
+      "es": [
+        "Edad de juego",
+        "25 a 35 años"
+      ],
+      "en": [
+        "Playing age",
+        "25 to 35"
+      ]
+    },
+    {
+      "es": [
+        "Altura",
+        "1,80 m"
+      ],
+      "en": [
+        "Height",
+        "1.80 m (5′11″)"
+      ]
+    },
+    {
+      "es": [
+        "Ojos y pelo",
+        "Marrones. Castaño, largo"
+      ],
+      "en": [
+        "Eyes and hair",
+        "Brown. Brown, long"
+      ]
+    },
+    {
+      "es": [
+        "Vive en",
+        "Valencia. Trabaja como local en toda España"
+      ],
+      "en": [
+        "Based in",
+        "Valencia. Local hire anywhere in Spain"
+      ]
+    },
+    {
+      "es": [
+        "Idiomas",
+        "Español y valenciano nativos, inglés B2"
+      ],
+      "en": [
+        "Languages",
+        "Spanish and Valencian (native), English (B2)"
+      ]
+    },
+    {
+      "es": [
+        "Pasaporte",
+        "Español (UE)"
+      ],
+      "en": [
+        "Passport",
+        "Spanish (EU)"
+      ]
+    },
+    {
+      "es": [
+        "Disponibilidad",
+        "Inmediata, también para rodar fuera de España"
+      ],
+      "en": [
+        "Availability",
+        "Immediate, including shoots outside Spain"
+      ]
+    },
+    {
+      "es": [
+        "Self-tape",
+        "En 24 horas"
+      ],
+      "en": [
+        "Self-tape",
+        "Within 24 hours"
+      ]
+    }
+  ],
+  "videobook": {
+    "youtube": "LpmYbZNvKSQ",
+    "upload_date": null,
+    "title": {
+      "es": "Videobook",
+      "en": "Showreel"
+    },
+    "note": {
+      "es": "Escenas de drama y comedia. Se abre el reproductor de YouTube.",
+      "en": "Drama and comedy scenes. Opens the YouTube player."
+    }
   },
-  {
-   "es": [
-    "Idiomas",
-    "Español y valenciano nativos, inglés B2"
-   ],
-   "en": [
-    "Languages",
-    "Spanish and Valencian (native), English (B2)"
-   ]
+  "escenas": [],
+  "photos": [
+    {
+      "id": "largo-2",
+      "alt": {
+        "es": "Jose Jorge, primer plano serio con el pelo largo suelto",
+        "en": "Jose Jorge, serious close-up with long loose hair"
+      },
+      "layout": "a"
+    },
+    {
+      "id": "recogido-1",
+      "alt": {
+        "es": "Jose Jorge sonriendo, sentado sobre una caja de madera, con moño",
+        "en": "Jose Jorge smiling, seated on a wooden crate, hair in a bun"
+      },
+      "layout": "b"
+    },
+    {
+      "id": "largo-3",
+      "alt": {
+        "es": "Jose Jorge de tres cuartos, mirando fuera de cámara",
+        "en": "Jose Jorge in three-quarter view, looking off camera"
+      },
+      "layout": "c"
+    },
+    {
+      "id": "entero-1",
+      "alt": {
+        "es": "Jose Jorge de cuerpo entero con jersey granate",
+        "en": "Jose Jorge full length in a burgundy sweater"
+      },
+      "layout": "d"
+    },
+    {
+      "id": "largo-4-silla",
+      "alt": {
+        "es": "Jose Jorge apoyado en una silla, mirada a cámara",
+        "en": "Jose Jorge leaning on a chair, looking at camera"
+      },
+      "layout": "e"
+    },
+    {
+      "id": "recogido-2",
+      "alt": {
+        "es": "Jose Jorge serio, con moño, sentado sobre una caja",
+        "en": "Jose Jorge, serious, hair in a bun, seated on a crate"
+      },
+      "layout": "f"
+    },
+    {
+      "id": "largo-4-suelo",
+      "alt": {
+        "es": "Jose Jorge sentado en el suelo con jersey granate",
+        "en": "Jose Jorge sitting on the floor in a burgundy sweater"
+      },
+      "layout": "g"
+    }
+  ],
+  "credits": [
+    {
+      "cat": "cine",
+      "year": "2026",
+      "title": "Velo Negro Escarlata",
+      "kind": {
+        "es": "Largometraje",
+        "en": "Feature film"
+      },
+      "status": {
+        "es": "en preparación",
+        "en": "in pre-production"
+      },
+      "role": "Alberto",
+      "director": null,
+      "note": null,
+      "roletype": {
+        "es": "Protagonista",
+        "en": "Lead"
+      },
+      "premios": 0
+    },
+    {
+      "cat": "cine",
+      "year": "2026",
+      "title": "Yo sé de una",
+      "kind": {
+        "es": "Cortometraje, biopic",
+        "en": "Short film, biopic"
+      },
+      "status": {
+        "es": "en preparación",
+        "en": "in pre-production"
+      },
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": {
+        "es": "Protagonista",
+        "en": "Lead"
+      },
+      "premios": 0
+    },
+    {
+      "cat": "cine",
+      "year": "2026",
+      "title": "No te va a pasar nada",
+      "kind": {
+        "es": "Cortometraje",
+        "en": "Short film"
+      },
+      "status": {
+        "es": "en preparación",
+        "en": "in pre-production"
+      },
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": {
+        "es": "Protagonista",
+        "en": "Lead"
+      },
+      "premios": 0
+    },
+    {
+      "cat": "cine",
+      "year": "2025",
+      "title": "Si me hubieras visto antes",
+      "kind": {
+        "es": "Cortometraje",
+        "en": "Short film"
+      },
+      "status": null,
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": {
+        "es": "Protagonista",
+        "en": "Lead"
+      },
+      "premios": 0
+    },
+    {
+      "cat": "cine",
+      "year": "2023",
+      "title": "Obediencia",
+      "kind": {
+        "es": "Cortometraje",
+        "en": "Short film"
+      },
+      "status": null,
+      "role": null,
+      "director": null,
+      "note": {
+        "es": "Cortometraje premiado: mejor corto de terror en el European Film & Screenplay Festival (EE. UU.) y mejor cortometraje en el Toronto Feedback Female Film Festival (Canadá).",
+        "en": "Award-winning short: Best Horror Short at the European Film & Screenplay Festival (USA) and Best Short Film at the Toronto Feedback Female Film Festival (Canada)."
+      },
+      "roletype": null,
+      "note_short": {
+        "es": "Corto premiado en European Film & Screenplay Festival y Toronto Feedback Female Film Festival",
+        "en": "Award-winning short: European Film & Screenplay Festival, Toronto Feedback Female Film Festival"
+      },
+      "premios": 2
+    },
+    {
+      "cat": "cine",
+      "year": "2023",
+      "title": "Estaría contigo",
+      "kind": {
+        "es": "Cortometraje",
+        "en": "Short film"
+      },
+      "status": null,
+      "role": "Charlie",
+      "director": null,
+      "note": {
+        "es": "Cortometraje premiado: mejor corto de suspense en el European Film & Screenplay Festival (EE. UU.) y en el Diversity Film Festival (Canadá), y mejor guion en WILDsound (EE. UU.).",
+        "en": "Award-winning short: Best Suspense Short at the European Film & Screenplay Festival (USA) and the Diversity Film Festival (Canada), and Best Screenplay at WILDsound (USA)."
+      },
+      "roletype": {
+        "es": "Protagonista",
+        "en": "Lead"
+      },
+      "note_short": {
+        "es": "Corto premiado en European Film & Screenplay Festival, Diversity Film Festival y WILDsound",
+        "en": "Award-winning short: European Film & Screenplay Festival, Diversity Film Festival, WILDsound"
+      },
+      "premios": 3
+    },
+    {
+      "cat": "teatro",
+      "year": "2026",
+      "title": "Desafinadas",
+      "kind": {
+        "es": "Teatro, drama",
+        "en": "Theatre, drama"
+      },
+      "status": null,
+      "role": {
+        "es": "Pianista",
+        "en": "The pianist"
+      },
+      "director": null,
+      "note": null,
+      "roletype": {
+        "es": "Protagonista",
+        "en": "Lead"
+      },
+      "premios": 0
+    },
+    {
+      "cat": "teatro",
+      "year": "2026",
+      "title": "Juan, Pedro y Andrés",
+      "kind": {
+        "es": "Teatro, comedia",
+        "en": "Theatre, comedy"
+      },
+      "status": null,
+      "role": "Restituto y Manolo",
+      "director": null,
+      "note": null,
+      "roletype": null,
+      "premios": 0
+    },
+    {
+      "cat": "teatro",
+      "year": "2026",
+      "title": "Orgasmo",
+      "kind": {
+        "es": "Teatro, comedia",
+        "en": "Theatre, comedy"
+      },
+      "status": null,
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": null,
+      "premios": 0
+    },
+    {
+      "cat": "radio",
+      "year": "2025",
+      "title": "Luces, Cámara, Radio",
+      "kind": {
+        "es": "Radio, Russafa Radio",
+        "en": "Radio, Russafa Radio"
+      },
+      "status": {
+        "es": "colaborador habitual",
+        "en": "regular contributor"
+      },
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": null,
+      "premios": 0
+    },
+    {
+      "cat": "radio",
+      "year": "2026",
+      "title": "Susurros Irreverentes",
+      "kind": {
+        "es": "Podcast",
+        "en": "Podcast"
+      },
+      "status": {
+        "es": "entrevistador",
+        "en": "interviewer"
+      },
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": null,
+      "premios": 0
+    },
+    {
+      "cat": "radio",
+      "year": "2026",
+      "title": "Bugueados",
+      "kind": {
+        "es": "Videopodcast de calle",
+        "en": "Street video podcast"
+      },
+      "status": {
+        "es": "reportero",
+        "en": "street reporter"
+      },
+      "role": null,
+      "director": null,
+      "note": null,
+      "roletype": null,
+      "premios": 0
+    }
+  ],
+  "formacion": [
+    {
+      "es": "Diplomatura en Arte Dramático, Escuela de Teatro y Cine OFF",
+      "en": "Diploma in Dramatic Arts, OFF School of Theatre and Film"
+    },
+    {
+      "es": "Diplomatura en Actuación Audiovisual, Estudio Interactivo",
+      "en": "Diploma in Screen Acting, Estudio Interactivo"
+    },
+    {
+      "es": "Máster en Sitcom, Estudio Interactivo",
+      "en": "Master's in Sitcom, Estudio Interactivo"
+    },
+    {
+      "es": "Máster de Casting para Cine y TV, Actores Madrid",
+      "en": "Master's in Film and TV Casting, Actores Madrid"
+    },
+    {
+      "es": "Psicología y Sociología aplicada, con especialidad en Marketing y RR. PP.",
+      "en": "Psychology and Applied Sociology, specialising in Marketing and PR"
+    }
+  ],
+  "entrenamiento_casting": [
+    "Tonucha Vidal",
+    "Eva Leira",
+    "Yolanda Serrano"
+  ],
+  "entrenamiento_otros": {
+    "es": "Training intensivo con Andrés Cuenca, Javier Quintas, Carmen Utrilla, Juana Martínez, Álvaro Haro, Carlos Manzanares, Juanma López, Conchi Iglesias, Marga Rodríguez y Juan León. Cámara con Chus Delgado, Juanma Pachón, Alexandra Graf y Josep Linuesa. Cuerpo con el Método Cos Art (Bel Alzamora), Mona Martínez y Eva Egido. Análisis de texto con Rubén Vejabalbán y Mario Bolaños; improvisación con Anabel Pérez.",
+    "en": "Intensive training with Andrés Cuenca, Javier Quintas, Carmen Utrilla, Juana Martínez, Álvaro Haro, Carlos Manzanares, Juanma López, Conchi Iglesias, Marga Rodríguez and Juan León. On-camera work with Chus Delgado, Juanma Pachón, Alexandra Graf and Josep Linuesa. Movement with the Cos Art Method (Bel Alzamora), Mona Martínez and Eva Egido. Text analysis with Rubén Vejabalbán and Mario Bolaños; improvisation with Anabel Pérez."
   },
-  {
-   "es": [
-    "Pasaporte",
-    "Español (UE)"
-   ],
-   "en": [
-    "Passport",
-    "Spanish (EU)"
-   ]
+  "habilidades": [
+    {
+      "es": [
+        "Música",
+        "Piano, trombón, bombardino, canto, composición y dirección de orquesta"
+      ],
+      "en": [
+        "Music",
+        "Piano, trombone, euphonium, singing, composition and orchestral conducting"
+      ]
+    },
+    {
+      "es": [
+        "Voz",
+        "Locución, entrevista y podcast"
+      ],
+      "en": [
+        "Voice",
+        "Voice-over, interviewing and podcasting"
+      ]
+    },
+    {
+      "es": [
+        "Cuerpo",
+        "Yoga, pilates y musculación"
+      ],
+      "en": [
+        "Body",
+        "Yoga, Pilates and strength training"
+      ]
+    },
+    {
+      "es": [
+        "Carnet",
+        "B, con coche propio"
+      ],
+      "en": [
+        "Driving licence",
+        "B (car), owns a car"
+      ]
+    }
+  ],
+  "agencia": {
+    "name": "María Carmen Sánchez",
+    "label": {
+      "es": "Representante",
+      "en": "Agent"
+    },
+    "email": "mariacarmensanchez.contacto@gmail.com",
+    "phone": "+34 610 457 712",
+    "phone_href": "+34610457712",
+    "url": "https://mariacarmensanchez.com/"
   },
-  {
-   "es": [
-    "Disponibilidad",
-    "Inmediata, también para rodar fuera de España"
-   ],
-   "en": [
-    "Availability",
-    "Immediate, including shoots outside Spain"
-   ]
+  "directo": {
+    "email": "josejorgeactor@gmail.com",
+    "whatsapp": "+34 610 45 77 12"
   },
-  {
-   "es": [
-    "Self-tape",
-    "En 24 horas"
-   ],
-   "en": [
-    "Self-tape",
-    "Within 24 hours"
-   ]
+  "selftape_turnaround": {
+    "es": "En 24 horas",
+    "en": "Within 24 hours"
+  },
+  "links": {
+    "imdb": "https://www.imdb.com/name/nm15232867/",
+    "instagram": "https://www.instagram.com/josejorgeofficial/",
+    "bugueados_instagram": "https://www.instagram.com/bugueadospodcast/",
+    "bugueados_youtube": "https://www.youtube.com/@Bugueadospodcastvideo",
+    "susurros_youtube": "https://www.youtube.com/@SusurrosIrreverentes",
+    "videobook_youtube": "https://www.youtube.com/watch?v=LpmYbZNvKSQ"
+  },
+  "lane": {
+    "es": "Le encajan los personajes intensos y complejos, los intelectuales y los músicos, y la comedia de situación.",
+    "en": "He fits intense, complex characters, intellectuals and musicians, as well as situational comedy."
+  },
+  "rodando": {
+    "largometrajes": 2,
+    "texto": {
+      "es": "dos largometrajes en rodaje y disponible para nuevos proyectos.",
+      "en": "two feature films in production and open to new projects."
+    }
+  },
+  "videos": [
+    {
+      "yt": "LpmYbZNvKSQ",
+      "cat": "drama",
+      "slot": "main",
+      "dur": 283,
+      "date": "2026-11-04",
+      "poster": "photo:largo-2",
+      "title": {
+        "es": "Videobook 2026",
+        "en": "Showreel 2026"
+      },
+      "meta": {
+        "es": "Drama y comedia",
+        "en": "Drama and comedy"
+      },
+      "badge": {
+        "es": "Lo esencial",
+        "en": "Start here"
+      }
+    },
+    {
+      "yt": "euwjohaHOHw",
+      "cat": "drama",
+      "slot": "side",
+      "dur": 80,
+      "date": "2026-12-04",
+      "poster": "yt",
+      "title": {
+        "es": "Escena del coche",
+        "en": "The car scene"
+      },
+      "meta": {
+        "es": "Drama · escena completa",
+        "en": "Drama · full scene"
+      },
+      "badge": {
+        "es": "Escena completa",
+        "en": "Full scene"
+      }
+    },
+    {
+      "yt": "Qt9Ick3PoKA",
+      "cat": "drama",
+      "slot": "side",
+      "dur": 82,
+      "date": "2026-12-04",
+      "poster": "yt",
+      "title": {
+        "es": "El despido",
+        "en": "The dismissal"
+      },
+      "meta": {
+        "es": "Drama · escena completa",
+        "en": "Drama · full scene"
+      },
+      "badge": {
+        "es": "Escena completa",
+        "en": "Full scene"
+      }
+    },
+    {
+      "yt": "M3iCAfTwbQQ",
+      "cat": "drama",
+      "slot": "row",
+      "dur": 60,
+      "date": "2026-12-04",
+      "poster": "yt",
+      "title": {
+        "es": "Drogadicto",
+        "en": "Addict"
+      },
+      "meta": {
+        "es": "Drama · escena completa",
+        "en": "Drama · full scene"
+      },
+      "badge": {
+        "es": "Escena completa",
+        "en": "Full scene"
+      }
+    },
+    {
+      "yt": "OKCjH3c8rpU",
+      "cat": "drama",
+      "slot": "row",
+      "dur": 26,
+      "date": "2026-11-04",
+      "poster": "photo:largo-3",
+      "title": {
+        "es": "Vídeo de presentación",
+        "en": "Introduction video"
+      },
+      "meta": {
+        "es": "Presentado por su representante",
+        "en": "Presented by his agent"
+      }
+    },
+    {
+      "yt": "affuNEBU6zo",
+      "cat": "drama",
+      "slot": "row",
+      "dur": 82,
+      "date": "2026-11-11",
+      "poster": "yt",
+      "title": {
+        "es": "Estaría contigo",
+        "en": "Estaría contigo"
+      },
+      "meta": {
+        "es": "Tráiler · Charlie, protagonista",
+        "en": "Trailer · Charlie, lead"
+      },
+      "badge": {
+        "es": "Corto premiado",
+        "en": "Award-winning short"
+      }
+    },
+    {
+      "yt": "w3pC-FVM_Iw",
+      "cat": "drama",
+      "slot": "row",
+      "dur": 55,
+      "date": "2026-11-11",
+      "poster": "yt",
+      "title": {
+        "es": "Obediencia",
+        "en": "Obediencia"
+      },
+      "meta": {
+        "es": "Tráiler",
+        "en": "Trailer"
+      },
+      "badge": {
+        "es": "Corto premiado",
+        "en": "Award-winning short"
+      }
+    },
+    {
+      "yt": "ehKIr0eisjk",
+      "cat": "comedia",
+      "slot": "main",
+      "dur": 414,
+      "date": "2026-11-10",
+      "poster": "yt:ehKIr0eisjk-dracula",
+      "title": {
+        "es": "Especial Halloween",
+        "en": "Halloween special"
+      },
+      "meta": {
+        "es": "Bugueados · de Drácula por Valencia",
+        "en": "Bugueados · as Dracula in Valencia"
+      },
+      "badge": {
+        "es": "Episodio destacado",
+        "en": "Featured episode"
+      }
+    },
+    {
+      "yt": "m4R0HsZfJxI",
+      "cat": "comedia",
+      "slot": "side",
+      "dur": 306,
+      "date": "2026-12-09",
+      "poster": "yt",
+      "title": {
+        "es": "Evento Hyundai",
+        "en": "Hyundai event"
+      },
+      "meta": {
+        "es": "Reportaje en un evento de marca",
+        "en": "Reporting from a brand event"
+      },
+      "badge": {
+        "es": "Marcas",
+        "en": "Brands"
+      }
+    },
+    {
+      "yt": "rNBYhMzTe4s",
+      "cat": "comedia",
+      "slot": "side",
+      "dur": 3612,
+      "date": "2026-05-08",
+      "poster": "photo:recogido-1",
+      "title": {
+        "es": "Luces, Cámara, Radio",
+        "en": "Luces, Cámara, Radio"
+      },
+      "meta": {
+        "es": "Entrevista en Russafa Ràdio",
+        "en": "Interview on Russafa Ràdio"
+      },
+      "badge": {
+        "es": "Radio",
+        "en": "Radio"
+      }
+    },
+    {
+      "yt": "FazllvKYSss",
+      "cat": "comedia",
+      "slot": "row",
+      "dur": 339,
+      "date": "2026-12-09",
+      "poster": "yt",
+      "title": {
+        "es": "Atraco musical en Moncada",
+        "en": "Musical heist in Moncada"
+      },
+      "meta": {
+        "es": "Bugueados",
+        "en": "Bugueados"
+      }
+    },
+    {
+      "yt": "RpsCLBzwu9I",
+      "cat": "comedia",
+      "slot": "row",
+      "dur": 373,
+      "date": "2026-12-09",
+      "poster": "yt",
+      "title": {
+        "es": "MotoGP en Cheste",
+        "en": "MotoGP in Cheste"
+      },
+      "meta": {
+        "es": "Luces, Cámara, Radio",
+        "en": "Luces, Cámara, Radio"
+      }
+    },
+    {
+      "yt": "1uVm3qvZ6MY",
+      "cat": "comedia",
+      "slot": "row",
+      "dur": 439,
+      "date": "2026-12-11",
+      "poster": "yt",
+      "title": {
+        "es": "Mercado artesanal de Valencia",
+        "en": "Valencia craft market"
+      },
+      "meta": {
+        "es": "Bugueados",
+        "en": "Bugueados"
+      }
+    }
+  ],
+  "bugueados": {
+    "channel_id": "UCcjn0kDc3TKqY2goP2x7S4A",
+    "url": "https://www.youtube.com/@Bugueadospodcastvideo",
+    "mostrar": 10,
+    "hero_card": "SVutpaeg4PU",
+    "episodes": [
+      {
+        "yt": "6WnCxLbO-Tk",
+        "title": "¡A todo gas en el garbí! La 52ª Subida conquista Serra",
+        "dur": 641,
+        "date": "2026-12-18"
+      },
+      {
+        "yt": "1uVm3qvZ6MY",
+        "title": "¡Valencia se llena de arte! Mercado Artesanal de la Plaza de la Reina",
+        "dur": 439,
+        "date": "2026-12-11"
+      },
+      {
+        "yt": "FazllvKYSss",
+        "title": "¡Atraco musical en Moncada! Jose Jorge asalta una clase",
+        "dur": 339,
+        "date": "2026-12-09"
+      },
+      {
+        "yt": "m4R0HsZfJxI",
+        "title": "¡Luces, cámara… y mucho motor en Hyundai!",
+        "dur": 306,
+        "date": "2026-12-09"
+      },
+      {
+        "yt": "RpsCLBzwu9I",
+        "title": "Luces, Cámara, Radio se cuela en MotoGP en Cheste",
+        "dur": 373,
+        "date": "2026-12-09"
+      },
+      {
+        "yt": "JDVsNoGbX-g",
+        "title": "¡Susurros Irreverentes se va a Cheste!",
+        "dur": 969,
+        "date": "2026-12-09"
+      },
+      {
+        "yt": "2spzL_HC2lE",
+        "title": "¡Jose Jorge pone a Estela contra las cuerdas!",
+        "dur": 297,
+        "date": "2026-12-01"
+      },
+      {
+        "yt": "06kS7CvIfMg",
+        "title": "¡Susurros Irreverentes se cuela en Hyundai!",
+        "dur": 542,
+        "date": "2026-12-01"
+      },
+      {
+        "yt": "WiUmtH_peIA",
+        "title": "¿El amor lo puede todo? La Bella y la Bestia",
+        "dur": 413,
+        "date": "2026-11-13"
+      },
+      {
+        "yt": "egePzILwqxg",
+        "title": "¿Aladdín es tan buena como la recordamos?",
+        "dur": 269,
+        "date": "2026-11-11"
+      },
+      {
+        "yt": "M1sCEk3R3aM",
+        "title": "Hakuna matata… pero aquí venimos a preguntar",
+        "dur": 194,
+        "date": "2026-11-11"
+      },
+      {
+        "yt": "FIAwKNNwKA0",
+        "title": "¡Wilson! ¿Qué opina la gente de Náufrago?",
+        "dur": 195,
+        "date": "2026-11-10"
+      },
+      {
+        "yt": "ehKIr0eisjk",
+        "title": "¡Nos vamos de miedo! Especial Halloween",
+        "dur": 414,
+        "date": "2026-11-10"
+      },
+      {
+        "yt": "Pc5U11dc5-c",
+        "title": "Gladiator: ¿obra maestra o una película más?",
+        "dur": 326,
+        "date": "2026-11-10"
+      },
+      {
+        "yt": "OgJ-AQpy9Wg",
+        "title": "¿Cuál es tu película favorita?",
+        "dur": 358,
+        "date": "2026-11-10"
+      },
+      {
+        "yt": "OFOzphPgePU",
+        "title": "¿Cultura cinéfila o delirio?",
+        "dur": 310,
+        "date": "2026-10-18"
+      },
+      {
+        "yt": "vmw9NXhC2sk",
+        "title": "La mafia tiene un problema: la calle no se entera",
+        "dur": 276,
+        "date": "2026-10-18"
+      },
+      {
+        "yt": "SVutpaeg4PU",
+        "title": "¿Pero esta gente ha visto Pretty Woman?",
+        "dur": 287,
+        "date": "2026-10-18"
+      }
+    ]
+  },
+  "premios": [
+    {
+      "award": {
+        "es": "Mejor corto de suspense",
+        "en": "Best suspense short"
+      },
+      "fest": "European Film & Screenplay Festival",
+      "pais": {
+        "es": "EE. UU.",
+        "en": "USA"
+      },
+      "film": "Estaría contigo"
+    },
+    {
+      "award": {
+        "es": "Mejor corto de suspense",
+        "en": "Best suspense short"
+      },
+      "fest": "Diversity Film Festival",
+      "pais": {
+        "es": "Canadá",
+        "en": "Canada"
+      },
+      "film": "Estaría contigo"
+    },
+    {
+      "award": {
+        "es": "Mejor guion",
+        "en": "Best screenplay"
+      },
+      "fest": "WILDsound Festival",
+      "pais": {
+        "es": "EE. UU.",
+        "en": "USA"
+      },
+      "film": "Estaría contigo"
+    },
+    {
+      "award": {
+        "es": "Mejor corto de terror",
+        "en": "Best horror short"
+      },
+      "fest": "European Film & Screenplay Festival",
+      "pais": {
+        "es": "EE. UU.",
+        "en": "USA"
+      },
+      "film": "Obediencia"
+    },
+    {
+      "award": {
+        "es": "Mejor cortometraje",
+        "en": "Best short film"
+      },
+      "fest": "Toronto Feedback Female Film Festival",
+      "pais": {
+        "es": "Canadá",
+        "en": "Canada"
+      },
+      "film": "Obediencia"
+    }
+  ],
+  "selecciones": {
+    "es": "Selección oficial en Midnight Monster Club y Horrorhound TV (EE. UU.), Festival du Fantastique de Béziers (Francia), AJR Visión y Portmán Cinema (España).",
+    "en": "Official selection at Midnight Monster Club and Horrorhound TV (USA), Festival du Fantastique de Béziers (France), AJR Visión and Portmán Cinema (Spain)."
+  },
+  "legal": {
+    "_nota": "Datos del aviso legal y de la página de privacidad. Son los mismos que en mariacarmensanchez.com. Los textos están en templates/legal/.",
+    "titular": "María Carmen Sánchez Martínez",
+    "domicilio": "Calle Valencia, 19, 2.º, pta. 7, 46119 Náquera (Valencia), España",
+    "domicilio_en": "Calle Valencia, 19, 2.º, pta. 7, 46119 Náquera (Valencia), Spain",
+    "email": "mariacarmensanchez.contacto@gmail.com",
+    "actualizado": "2026-12-24"
   }
- ],
- "videobook": {
-  "youtube": "LpmYbZNvKSQ",
-  "upload_date": null,
-  "title": {
-   "es": "Videobook",
-   "en": "Showreel"
-  },
-  "note": {
-   "es": "Escenas de drama y comedia. Se abre el reproductor de YouTube.",
-   "en": "Drama and comedy scenes. Opens the YouTube player."
-  }
- },
- "escenas": [],
- "photos": [
-  {
-   "id": "largo-2",
-   "alt": {
-    "es": "Jose Jorge, primer plano serio con el pelo largo suelto",
-    "en": "Jose Jorge, serious close-up with long loose hair"
-   },
-   "layout": "a"
-  },
-  {
-   "id": "recogido-1",
-   "alt": {
-    "es": "Jose Jorge sonriendo, sentado sobre una caja de madera, con moño",
-    "en": "Jose Jorge smiling, seated on a wooden crate, hair in a bun"
-   },
-   "layout": "b"
-  },
-  {
-   "id": "largo-3",
-   "alt": {
-    "es": "Jose Jorge de tres cuartos, mirando fuera de cámara",
-    "en": "Jose Jorge in three-quarter view, looking off camera"
-   },
-   "layout": "c"
-  },
-  {
-   "id": "entero-1",
-   "alt": {
-    "es": "Jose Jorge de cuerpo entero con jersey granate",
-    "en": "Jose Jorge full length in a burgundy sweater"
-   },
-   "layout": "d"
-  },
-  {
-   "id": "largo-4-silla",
-   "alt": {
-    "es": "Jose Jorge apoyado en una silla, mirada a cámara",
-    "en": "Jose Jorge leaning on a chair, looking at camera"
-   },
-   "layout": "e"
-  },
-  {
-   "id": "recogido-2",
-   "alt": {
-    "es": "Jose Jorge serio, con moño, sentado sobre una caja",
-    "en": "Jose Jorge, serious, hair in a bun, seated on a crate"
-   },
-   "layout": "f"
-  },
-  {
-   "id": "largo-4-suelo",
-   "alt": {
-    "es": "Jose Jorge sentado en el suelo con jersey granate",
-    "en": "Jose Jorge sitting on the floor in a burgundy sweater"
-   },
-   "layout": "g"
-  }
- ],
- "credits": [
-  {
-   "cat": "cine",
-   "year": "2026",
-   "title": "Velo Negro Escarlata",
-   "kind": {
-    "es": "Largometraje",
-    "en": "Feature film"
-   },
-   "status": {
-    "es": "en preparación",
-    "en": "in pre-production"
-   },
-   "role": "Alberto",
-   "director": null,
-   "note": null,
-   "roletype": {
-    "es": "Protagonista",
-    "en": "Lead"
-   },
-   "premios": 0
-  },
-  {
-   "cat": "cine",
-   "year": "2026",
-   "title": "Yo sé de una",
-   "kind": {
-    "es": "Cortometraje, biopic",
-    "en": "Short film, biopic"
-   },
-   "status": {
-    "es": "en preparación",
-    "en": "in pre-production"
-   },
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": {
-    "es": "Protagonista",
-    "en": "Lead"
-   },
-   "premios": 0
-  },
-  {
-   "cat": "cine",
-   "year": "2026",
-   "title": "No te va a pasar nada",
-   "kind": {
-    "es": "Cortometraje",
-    "en": "Short film"
-   },
-   "status": {
-    "es": "en preparación",
-    "en": "in pre-production"
-   },
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": {
-    "es": "Protagonista",
-    "en": "Lead"
-   },
-   "premios": 0
-  },
-  {
-   "cat": "cine",
-   "year": "2025",
-   "title": "Si me hubieras visto antes",
-   "kind": {
-    "es": "Cortometraje",
-    "en": "Short film"
-   },
-   "status": null,
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": {
-    "es": "Protagonista",
-    "en": "Lead"
-   },
-   "premios": 0
-  },
-  {
-   "cat": "cine",
-   "year": "2023",
-   "title": "Obediencia",
-   "kind": {
-    "es": "Cortometraje",
-    "en": "Short film"
-   },
-   "status": null,
-   "role": null,
-   "director": null,
-   "note": {
-    "es": "Cortometraje premiado: mejor corto de terror en el European Film & Screenplay Festival (EE. UU.) y mejor cortometraje en el Toronto Feedback Female Film Festival (Canadá).",
-    "en": "Award-winning short: Best Horror Short at the European Film & Screenplay Festival (USA) and Best Short Film at the Toronto Feedback Female Film Festival (Canada)."
-   },
-   "roletype": null,
-   "note_short": {
-    "es": "Corto premiado en European Film & Screenplay Festival y Toronto Feedback Female Film Festival",
-    "en": "Award-winning short: European Film & Screenplay Festival, Toronto Feedback Female Film Festival"
-   },
-   "premios": 2
-  },
-  {
-   "cat": "cine",
-   "year": "2023",
-   "title": "Estaría contigo",
-   "kind": {
-    "es": "Cortometraje",
-    "en": "Short film"
-   },
-   "status": null,
-   "role": "Charlie",
-   "director": null,
-   "note": {
-    "es": "Cortometraje premiado: mejor corto de suspense en el European Film & Screenplay Festival (EE. UU.) y en el Diversity Film Festival (Canadá), y mejor guion en WILDsound (EE. UU.).",
-    "en": "Award-winning short: Best Suspense Short at the European Film & Screenplay Festival (USA) and the Diversity Film Festival (Canada), and Best Screenplay at WILDsound (USA)."
-   },
-   "roletype": {
-    "es": "Protagonista",
-    "en": "Lead"
-   },
-   "note_short": {
-    "es": "Corto premiado en European Film & Screenplay Festival, Diversity Film Festival y WILDsound",
-    "en": "Award-winning short: European Film & Screenplay Festival, Diversity Film Festival, WILDsound"
-   },
-   "premios": 3
-  },
-  {
-   "cat": "teatro",
-   "year": "2026",
-   "title": "Desafinadas",
-   "kind": {
-    "es": "Teatro, drama",
-    "en": "Theatre, drama"
-   },
-   "status": null,
-   "role": {
-    "es": "Pianista",
-    "en": "The pianist"
-   },
-   "director": null,
-   "note": null,
-   "roletype": {
-    "es": "Protagonista",
-    "en": "Lead"
-   },
-   "premios": 0
-  },
-  {
-   "cat": "teatro",
-   "year": "2026",
-   "title": "Juan, Pedro y Andrés",
-   "kind": {
-    "es": "Teatro, comedia",
-    "en": "Theatre, comedy"
-   },
-   "status": null,
-   "role": "Restituto y Manolo",
-   "director": null,
-   "note": null,
-   "roletype": null,
-   "premios": 0
-  },
-  {
-   "cat": "teatro",
-   "year": "2026",
-   "title": "Orgasmo",
-   "kind": {
-    "es": "Teatro, comedia",
-    "en": "Theatre, comedy"
-   },
-   "status": null,
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": null,
-   "premios": 0
-  },
-  {
-   "cat": "radio",
-   "year": "2025",
-   "title": "Luces, Cámara, Radio",
-   "kind": {
-    "es": "Radio, Russafa Radio",
-    "en": "Radio, Russafa Radio"
-   },
-   "status": {
-    "es": "colaborador habitual",
-    "en": "regular contributor"
-   },
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": null,
-   "premios": 0
-  },
-  {
-   "cat": "radio",
-   "year": "2026",
-   "title": "Susurros Irreverentes",
-   "kind": {
-    "es": "Podcast",
-    "en": "Podcast"
-   },
-   "status": {
-    "es": "entrevistador",
-    "en": "interviewer"
-   },
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": null,
-   "premios": 0
-  },
-  {
-   "cat": "radio",
-   "year": "2026",
-   "title": "Bugueados",
-   "kind": {
-    "es": "Videopodcast de calle",
-    "en": "Street video podcast"
-   },
-   "status": {
-    "es": "reportero",
-    "en": "street reporter"
-   },
-   "role": null,
-   "director": null,
-   "note": null,
-   "roletype": null,
-   "premios": 0
-  }
- ],
- "formacion": [
-  {
-   "es": "Diplomatura en Arte Dramático, Escuela de Teatro y Cine OFF",
-   "en": "Diploma in Dramatic Arts, OFF School of Theatre and Film"
-  },
-  {
-   "es": "Diplomatura en Actuación Audiovisual, Estudio Interactivo",
-   "en": "Diploma in Screen Acting, Estudio Interactivo"
-  },
-  {
-   "es": "Máster en Sitcom, Estudio Interactivo",
-   "en": "Master's in Sitcom, Estudio Interactivo"
-  },
-  {
-   "es": "Máster de Casting para Cine y TV, Actores Madrid",
-   "en": "Master's in Film and TV Casting, Actores Madrid"
-  },
-  {
-   "es": "Psicología y Sociología aplicada, con especialidad en Marketing y RR. PP.",
-   "en": "Psychology and Applied Sociology, specialising in Marketing and PR"
-  }
- ],
- "entrenamiento_casting": [
-  "Tonucha Vidal",
-  "Eva Leira",
-  "Yolanda Serrano"
- ],
- "entrenamiento_otros": {
-  "es": "Training intensivo con Andrés Cuenca, Javier Quintas, Carmen Utrilla, Juana Martínez, Álvaro Haro, Carlos Manzanares, Juanma López, Conchi Iglesias, Marga Rodríguez y Juan León. Cámara con Chus Delgado, Juanma Pachón, Alexandra Graf y Josep Linuesa. Cuerpo con el Método Cos Art (Bel Alzamora), Mona Martínez y Eva Egido. Análisis de texto con Rubén Vejabalbán y Mario Bolaños; improvisación con Anabel Pérez.",
-  "en": "Intensive training with Andrés Cuenca, Javier Quintas, Carmen Utrilla, Juana Martínez, Álvaro Haro, Carlos Manzanares, Juanma López, Conchi Iglesias, Marga Rodríguez and Juan León. On-camera work with Chus Delgado, Juanma Pachón, Alexandra Graf and Josep Linuesa. Movement with the Cos Art Method (Bel Alzamora), Mona Martínez and Eva Egido. Text analysis with Rubén Vejabalbán and Mario Bolaños; improvisation with Anabel Pérez."
- },
- "habilidades": [
-  {
-   "es": [
-    "Música",
-    "Piano, trombón, bombardino, canto, composición y dirección de orquesta"
-   ],
-   "en": [
-    "Music",
-    "Piano, trombone, euphonium, singing, composition and orchestral conducting"
-   ]
-  },
-  {
-   "es": [
-    "Voz",
-    "Locución, entrevista y podcast"
-   ],
-   "en": [
-    "Voice",
-    "Voice-over, interviewing and podcasting"
-   ]
-  },
-  {
-   "es": [
-    "Cuerpo",
-    "Yoga, pilates y musculación"
-   ],
-   "en": [
-    "Body",
-    "Yoga, Pilates and strength training"
-   ]
-  },
-  {
-   "es": [
-    "Carnet",
-    "B, con coche propio"
-   ],
-   "en": [
-    "Driving licence",
-    "B (car), owns a car"
-   ]
-  }
- ],
- "agencia": {
-  "name": "María Carmen Sánchez",
-  "label": {
-   "es": "Representante",
-   "en": "Agent"
-  },
-  "email": "mariacarmensanchez.contacto@gmail.com",
-  "phone": "+34 610 457 712",
-  "phone_href": "+34610457712",
-  "url": "https://mariacarmensanchez.com/"
- },
- "directo": {
-  "email": "josejorgeactor@gmail.com",
-  "whatsapp": "+34 610 45 77 12"
- },
- "selftape_turnaround": {
-  "es": "En 24 horas",
-  "en": "Within 24 hours"
- },
- "links": {
-  "imdb": "https://www.imdb.com/name/nm15232867/",
-  "instagram": "https://www.instagram.com/josejorgeofficial/",
-  "bugueados_instagram": "https://www.instagram.com/bugueadospodcast/",
-  "bugueados_youtube": "https://www.youtube.com/@Bugueadospodcastvideo",
-  "susurros_youtube": "https://www.youtube.com/@SusurrosIrreverentes",
-  "videobook_youtube": "https://www.youtube.com/watch?v=LpmYbZNvKSQ"
- },
- "lane": {
-  "es": "Le encajan los personajes intensos y complejos, los intelectuales y los músicos, y la comedia de situación.",
-  "en": "He fits intense, complex characters, intellectuals and musicians, as well as situational comedy."
- },
- "rodando": {
-  "largometrajes": 2,
-  "texto": {
-   "es": "dos largometrajes en rodaje y disponible para nuevos proyectos.",
-   "en": "two feature films in production and open to new projects."
-  }
- },
- "videos": [
-  {
-   "yt": "LpmYbZNvKSQ",
-   "cat": "drama",
-   "slot": "main",
-   "dur": 283,
-   "date": "2026-11-04",
-   "poster": "photo:largo-2",
-   "title": {
-    "es": "Videobook 2026",
-    "en": "Showreel 2026"
-   },
-   "meta": {
-    "es": "Drama y comedia",
-    "en": "Drama and comedy"
-   },
-   "badge": {
-    "es": "Lo esencial",
-    "en": "Start here"
-   }
-  },
-  {
-   "yt": "euwjohaHOHw",
-   "cat": "drama",
-   "slot": "side",
-   "dur": 80,
-   "date": "2026-12-04",
-   "poster": "yt",
-   "title": {
-    "es": "Escena del coche",
-    "en": "The car scene"
-   },
-   "meta": {
-    "es": "Drama · escena completa",
-    "en": "Drama · full scene"
-   },
-   "badge": {
-    "es": "Escena completa",
-    "en": "Full scene"
-   }
-  },
-  {
-   "yt": "Qt9Ick3PoKA",
-   "cat": "drama",
-   "slot": "side",
-   "dur": 82,
-   "date": "2026-12-04",
-   "poster": "yt",
-   "title": {
-    "es": "El despido",
-    "en": "The dismissal"
-   },
-   "meta": {
-    "es": "Drama · escena completa",
-    "en": "Drama · full scene"
-   },
-   "badge": {
-    "es": "Escena completa",
-    "en": "Full scene"
-   }
-  },
-  {
-   "yt": "M3iCAfTwbQQ",
-   "cat": "drama",
-   "slot": "row",
-   "dur": 60,
-   "date": "2026-12-04",
-   "poster": "yt",
-   "title": {
-    "es": "Drogadicto",
-    "en": "Addict"
-   },
-   "meta": {
-    "es": "Drama · escena completa",
-    "en": "Drama · full scene"
-   },
-   "badge": {
-    "es": "Escena completa",
-    "en": "Full scene"
-   }
-  },
-  {
-   "yt": "OKCjH3c8rpU",
-   "cat": "drama",
-   "slot": "row",
-   "dur": 26,
-   "date": "2026-11-04",
-   "poster": "photo:largo-3",
-   "title": {
-    "es": "Vídeo de presentación",
-    "en": "Introduction video"
-   },
-   "meta": {
-    "es": "Presentado por su representante",
-    "en": "Presented by his agent"
-   }
-  },
-  {
-   "yt": "affuNEBU6zo",
-   "cat": "drama",
-   "slot": "row",
-   "dur": 82,
-   "date": "2026-11-11",
-   "poster": "yt",
-   "title": {
-    "es": "Estaría contigo",
-    "en": "Estaría contigo"
-   },
-   "meta": {
-    "es": "Tráiler · Charlie, protagonista",
-    "en": "Trailer · Charlie, lead"
-   },
-   "badge": {
-    "es": "Corto premiado",
-    "en": "Award-winning short"
-   }
-  },
-  {
-   "yt": "w3pC-FVM_Iw",
-   "cat": "drama",
-   "slot": "row",
-   "dur": 55,
-   "date": "2026-11-11",
-   "poster": "yt",
-   "title": {
-    "es": "Obediencia",
-    "en": "Obediencia"
-   },
-   "meta": {
-    "es": "Tráiler",
-    "en": "Trailer"
-   },
-   "badge": {
-    "es": "Corto premiado",
-    "en": "Award-winning short"
-   }
-  },
-  {
-   "yt": "ehKIr0eisjk",
-   "cat": "comedia",
-   "slot": "main",
-   "dur": 414,
-   "date": "2026-11-10",
-   "poster": "yt:ehKIr0eisjk-dracula",
-   "title": {
-    "es": "Especial Halloween",
-    "en": "Halloween special"
-   },
-   "meta": {
-    "es": "Bugueados · de Drácula por Valencia",
-    "en": "Bugueados · as Dracula in Valencia"
-   },
-   "badge": {
-    "es": "Episodio destacado",
-    "en": "Featured episode"
-   }
-  },
-  {
-   "yt": "m4R0HsZfJxI",
-   "cat": "comedia",
-   "slot": "side",
-   "dur": 306,
-   "date": "2026-12-09",
-   "poster": "yt",
-   "title": {
-    "es": "Evento Hyundai",
-    "en": "Hyundai event"
-   },
-   "meta": {
-    "es": "Reportaje en un evento de marca",
-    "en": "Reporting from a brand event"
-   },
-   "badge": {
-    "es": "Marcas",
-    "en": "Brands"
-   }
-  },
-  {
-   "yt": "rNBYhMzTe4s",
-   "cat": "comedia",
-   "slot": "side",
-   "dur": 3612,
-   "date": "2026-05-08",
-   "poster": "photo:recogido-1",
-   "title": {
-    "es": "Luces, Cámara, Radio",
-    "en": "Luces, Cámara, Radio"
-   },
-   "meta": {
-    "es": "Entrevista en Russafa Ràdio",
-    "en": "Interview on Russafa Ràdio"
-   },
-   "badge": {
-    "es": "Radio",
-    "en": "Radio"
-   }
-  },
-  {
-   "yt": "FazllvKYSss",
-   "cat": "comedia",
-   "slot": "row",
-   "dur": 339,
-   "date": "2026-12-09",
-   "poster": "yt",
-   "title": {
-    "es": "Atraco musical en Moncada",
-    "en": "Musical heist in Moncada"
-   },
-   "meta": {
-    "es": "Bugueados",
-    "en": "Bugueados"
-   }
-  },
-  {
-   "yt": "RpsCLBzwu9I",
-   "cat": "comedia",
-   "slot": "row",
-   "dur": 373,
-   "date": "2026-12-09",
-   "poster": "yt",
-   "title": {
-    "es": "MotoGP en Cheste",
-    "en": "MotoGP in Cheste"
-   },
-   "meta": {
-    "es": "Luces, Cámara, Radio",
-    "en": "Luces, Cámara, Radio"
-   }
-  },
-  {
-   "yt": "1uVm3qvZ6MY",
-   "cat": "comedia",
-   "slot": "row",
-   "dur": 439,
-   "date": "2026-12-11",
-   "poster": "yt",
-   "title": {
-    "es": "Mercado artesanal de Valencia",
-    "en": "Valencia craft market"
-   },
-   "meta": {
-    "es": "Bugueados",
-    "en": "Bugueados"
-   }
-  }
- ],
- "bugueados": {
-  "channel_id": "UCcjn0kDc3TKqY2goP2x7S4A",
-  "url": "https://www.youtube.com/@Bugueadospodcastvideo",
-  "mostrar": 10,
-  "hero_card": "SVutpaeg4PU",
-  "episodes": [
-   {
-    "yt": "6WnCxLbO-Tk",
-    "title": "¡A todo gas en el garbí! La 52ª Subida conquista Serra",
-    "dur": 0,
-    "date": "2026-12-18"
-   },
-   {
-    "yt": "1uVm3qvZ6MY",
-    "title": "¡Valencia se llena de arte! Mercado Artesanal de la Plaza de la Reina",
-    "dur": 439,
-    "date": "2026-12-11"
-   },
-   {
-    "yt": "FazllvKYSss",
-    "title": "¡Atraco musical en Moncada! Jose Jorge asalta una clase",
-    "dur": 339,
-    "date": "2026-12-09"
-   },
-   {
-    "yt": "m4R0HsZfJxI",
-    "title": "¡Luces, cámara… y mucho motor en Hyundai!",
-    "dur": 306,
-    "date": "2026-12-09"
-   },
-   {
-    "yt": "RpsCLBzwu9I",
-    "title": "Luces, Cámara, Radio se cuela en MotoGP en Cheste",
-    "dur": 373,
-    "date": "2026-12-09"
-   },
-   {
-    "yt": "JDVsNoGbX-g",
-    "title": "¡Susurros Irreverentes se va a Cheste!",
-    "dur": 969,
-    "date": "2026-12-09"
-   },
-   {
-    "yt": "2spzL_HC2lE",
-    "title": "¡Jose Jorge pone a Estela contra las cuerdas!",
-    "dur": 297,
-    "date": "2026-12-01"
-   },
-   {
-    "yt": "06kS7CvIfMg",
-    "title": "¡Susurros Irreverentes se cuela en Hyundai!",
-    "dur": 542,
-    "date": "2026-12-01"
-   },
-   {
-    "yt": "WiUmtH_peIA",
-    "title": "¿El amor lo puede todo? La Bella y la Bestia",
-    "dur": 413,
-    "date": "2026-11-13"
-   },
-   {
-    "yt": "egePzILwqxg",
-    "title": "¿Aladdín es tan buena como la recordamos?",
-    "dur": 269,
-    "date": "2026-11-11"
-   },
-   {
-    "yt": "M1sCEk3R3aM",
-    "title": "Hakuna matata… pero aquí venimos a preguntar",
-    "dur": 194,
-    "date": "2026-11-11"
-   },
-   {
-    "yt": "FIAwKNNwKA0",
-    "title": "¡Wilson! ¿Qué opina la gente de Náufrago?",
-    "dur": 195,
-    "date": "2026-11-10"
-   },
-   {
-    "yt": "ehKIr0eisjk",
-    "title": "¡Nos vamos de miedo! Especial Halloween",
-    "dur": 414,
-    "date": "2026-11-10"
-   },
-   {
-    "yt": "Pc5U11dc5-c",
-    "title": "Gladiator: ¿obra maestra o una película más?",
-    "dur": 326,
-    "date": "2026-11-10"
-   },
-   {
-    "yt": "OgJ-AQpy9Wg",
-    "title": "¿Cuál es tu película favorita?",
-    "dur": 358,
-    "date": "2026-11-10"
-   },
-   {
-    "yt": "OFOzphPgePU",
-    "title": "¿Cultura cinéfila o delirio?",
-    "dur": 310,
-    "date": "2026-10-18"
-   },
-   {
-    "yt": "vmw9NXhC2sk",
-    "title": "La mafia tiene un problema: la calle no se entera",
-    "dur": 276,
-    "date": "2026-10-18"
-   },
-   {
-    "yt": "SVutpaeg4PU",
-    "title": "¿Pero esta gente ha visto Pretty Woman?",
-    "dur": 287,
-    "date": "2026-10-18"
-   }
-  ]
- },
- "premios": [
-  {
-   "award": {
-    "es": "Mejor corto de suspense",
-    "en": "Best suspense short"
-   },
-   "fest": "European Film & Screenplay Festival",
-   "pais": {
-    "es": "EE. UU.",
-    "en": "USA"
-   },
-   "film": "Estaría contigo"
-  },
-  {
-   "award": {
-    "es": "Mejor corto de suspense",
-    "en": "Best suspense short"
-   },
-   "fest": "Diversity Film Festival",
-   "pais": {
-    "es": "Canadá",
-    "en": "Canada"
-   },
-   "film": "Estaría contigo"
-  },
-  {
-   "award": {
-    "es": "Mejor guion",
-    "en": "Best screenplay"
-   },
-   "fest": "WILDsound Festival",
-   "pais": {
-    "es": "EE. UU.",
-    "en": "USA"
-   },
-   "film": "Estaría contigo"
-  },
-  {
-   "award": {
-    "es": "Mejor corto de terror",
-    "en": "Best horror short"
-   },
-   "fest": "European Film & Screenplay Festival",
-   "pais": {
-    "es": "EE. UU.",
-    "en": "USA"
-   },
-   "film": "Obediencia"
-  },
-  {
-   "award": {
-    "es": "Mejor cortometraje",
-    "en": "Best short film"
-   },
-   "fest": "Toronto Feedback Female Film Festival",
-   "pais": {
-    "es": "Canadá",
-    "en": "Canada"
-   },
-   "film": "Obediencia"
-  }
- ],
- "selecciones": {
-  "es": "Selección oficial en Midnight Monster Club y Horrorhound TV (EE. UU.), Festival du Fantastique de Béziers (Francia), AJR Visión y Portmán Cinema (España).",
-  "en": "Official selection at Midnight Monster Club and Horrorhound TV (USA), Festival du Fantastique de Béziers (France), AJR Visión and Portmán Cinema (Spain)."
- },
- "legal": {
-  "_nota": "Datos del aviso legal y de la página de privacidad. Son los mismos que en mariacarmensanchez.com. Los textos están en templates/legal/.",
-  "titular": "María Carmen Sánchez Martínez",
-  "domicilio": "Calle Valencia, 19, 2.º, pta. 7, 46119 Náquera (Valencia), España",
-  "domicilio_en": "Calle Valencia, 19, 2.º, pta. 7, 46119 Náquera (Valencia), Spain",
-  "email": "mariacarmensanchez.contacto@gmail.com",
-  "actualizado": "2026-12-24"
- }
 }
