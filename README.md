@@ -69,6 +69,7 @@ Lo normal es pedírselo a Claude: se le pasa el enlace de YouTube o las fotos, d
 |---|---|---|
 | `josejorgeactor.com` | ANAME | `marcos-dev-martinez.github.io` |
 | `www.josejorgeactor.com` | CNAME | `marcos-dev-martinez.github.io` |
+| `josejorgeactor.com` | TXT | `google-site-verification=…`. Verifica la web en Google Search Console: no borrarlo |
 | `_github-pages-challenge-marcos-dev-martinez.josejorgeactor.com` | TXT | El código que da GitHub. Verifica el dominio para que nadie más pueda usarlo en GitHub Pages: no borrarlo |
 
 La dirección con `www` y la de `github.io` redirigen solas al dominio. El archivo `docs/CNAME` le dice a GitHub qué dominio usar: lo crea `build.py` a partir de `site_url`, en `data/site.json`.
@@ -83,7 +84,7 @@ Los datos del titular son los mismos que en mariacarmensanchez.com y están en `
 
 ## Pendiente
 
-- Alta en Google Search Console y Bing Webmaster Tools enviando el `sitemap.xml`.
+- Alta en Bing Webmaster Tools. En Google Search Console ya está, con el `sitemap.xml` enviado.
 - Enlazar la web desde IMDb, Instagram, el canal de Bugueados y la web de María Carmen.
 
 ## Montar la web en el ordenador
