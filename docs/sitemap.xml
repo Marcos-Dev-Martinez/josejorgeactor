@@ -111,6 +111,14 @@
       <video:publication_date>2026-12-11</video:publication_date>
     </video:video>
     <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/6WnCxLbO-Tk/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>¡A todo gas en el garbí! La 52ª Subida conquista Serra</video:title>
+      <video:description>Vídeo de Bugueados con Jose Jorge como reportero de calle.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/6WnCxLbO-Tk</video:player_loc>
+      <video:duration>0</video:duration>
+      <video:publication_date>2026-12-18</video:publication_date>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/JDVsNoGbX-g/hqdefault.jpg</video:thumbnail_loc>
       <video:title>¡Susurros Irreverentes se va a Cheste!</video:title>
       <video:description>Vídeo de Bugueados con Jose Jorge como reportero de calle.</video:description>
@@ -316,6 +324,14 @@
       <video:player_loc>https://www.youtube.com/embed/1uVm3qvZ6MY</video:player_loc>
       <video:duration>439</video:duration>
       <video:publication_date>2026-12-11</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/6WnCxLbO-Tk/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>¡A todo gas en el garbí! La 52ª Subida conquista Serra</video:title>
+      <video:description>Bugueados video with Jose Jorge as the street reporter.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/6WnCxLbO-Tk</video:player_loc>
+      <video:duration>0</video:duration>
+      <video:publication_date>2026-12-18</video:publication_date>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/JDVsNoGbX-g/hqdefault.jpg</video:thumbnail_loc>
