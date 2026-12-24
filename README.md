@@ -83,7 +83,6 @@ Los datos del titular son los mismos que en mariacarmensanchez.com y están en `
 
 ## Pendiente
 
-- El NIF del titular en el aviso legal: el art. 10 de la LSSI lo pide, y tampoco está en la web de María Carmen.
 - Alta en Google Search Console y Bing Webmaster Tools enviando el `sitemap.xml`.
 - Enlazar la web desde IMDb, Instagram, el canal de Bugueados y la web de María Carmen.
 

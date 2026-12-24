@@ -106,7 +106,7 @@ TEXTOS = {
     "mail_subject_brands": "Colaboración con Jose Jorge",
     "missing_direct": "Falta el email directo",
     "footer_line": "Actor en Valencia. Drama, comedia y sitcom en español, valenciano e inglés.",
-    "other_lang": "English version", "legal_links": [("Aviso legal", "aviso-legal.html"), ("Privacidad y cookies", "privacidad.html")],
+    "other_lang": "English version", "yt_note": "Al pulsar un vídeo se carga desde YouTube, que puede guardar datos en tu navegador.", "yt_note_link": "Privacidad y cookies", "yt_note_href": "privacidad.html", "legal_links": [("Aviso legal", "aviso-legal.html"), ("Privacidad y cookies", "privacidad.html")],
     "dock_label": "Accesos rápidos", "dock_reel": "Videobook", "dock_kit": "Kit", "dock_contact": "Contratar",
   },
   "en": {
@@ -189,7 +189,7 @@ TEXTOS = {
     "mail_subject_brands": "Collaboration with Jose Jorge",
     "missing_direct": "Direct email missing",
     "footer_line": "Spanish actor based in Valencia. Drama, comedy and sitcom in Spanish, Valencian and English.",
-    "other_lang": "Versión en español", "legal_links": [("Legal notice", "legal-notice.html"), ("Privacy and cookies", "privacy.html")],
+    "other_lang": "Versión en español", "yt_note": "Videos load from YouTube when you press them, and YouTube may store data in your browser.", "yt_note_link": "Privacy and cookies", "yt_note_href": "privacy.html", "legal_links": [("Legal notice", "legal-notice.html"), ("Privacy and cookies", "privacy.html")],
     "dock_label": "Quick links", "dock_reel": "Showreel", "dock_kit": "Kit", "dock_contact": "Book him",
   },
 }
