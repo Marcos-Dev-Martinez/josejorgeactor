@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://marcos-dev-martinez.github.io/josejorgeactor/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://marcos-dev-martinez.github.io/josejorgeactor/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://marcos-dev-martinez.github.io/josejorgeactor/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcos-dev-martinez.github.io/josejorgeactor/"/>
+    <loc>https://josejorgeactor.com/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josejorgeactor.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josejorgeactor.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josejorgeactor.com/"/>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LpmYbZNvKSQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Videobook 2026 | Jose Jorge</video:title>
@@ -208,11 +208,11 @@
     </video:video>
   </url>
   <url>
-    <loc>https://marcos-dev-martinez.github.io/josejorgeactor/en/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://marcos-dev-martinez.github.io/josejorgeactor/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://marcos-dev-martinez.github.io/josejorgeactor/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcos-dev-martinez.github.io/josejorgeactor/"/>
+    <loc>https://josejorgeactor.com/en/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://josejorgeactor.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://josejorgeactor.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josejorgeactor.com/"/>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LpmYbZNvKSQ/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Showreel 2026 | Jose Jorge</video:title>

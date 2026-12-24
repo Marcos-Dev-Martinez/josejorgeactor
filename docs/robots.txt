@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marcos-dev-martinez.github.io/josejorgeactor/sitemap.xml
+Sitemap: https://josejorgeactor.com/sitemap.xml

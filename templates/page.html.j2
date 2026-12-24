@@ -319,7 +319,7 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <p>{{ T.footer_line }}</p>
-    <p class="foot__links"><a href="{{ d.links.imdb }}" rel="noopener">IMDb</a><a href="{{ d.links.instagram }}" rel="noopener">Instagram</a><a href="{{ d.bugueados.url }}" rel="noopener">YouTube</a><a href="{{ d.links.bugueados_instagram }}" rel="noopener">Bugueados</a><a href="{{ other_url }}" hreflang="{{ 'en' if L == 'es' else 'es' }}" lang="{{ 'en' if L == 'es' else 'es' }}">{{ T.other_lang }}</a></p>
+    <p class="foot__links"><a href="{{ d.links.imdb }}" rel="noopener">IMDb</a><a href="{{ d.links.instagram }}" rel="noopener">Instagram</a><a href="{{ d.bugueados.url }}" rel="noopener">YouTube</a><a href="{{ d.links.bugueados_instagram }}" rel="noopener">Bugueados</a><a href="{{ other_url }}" hreflang="{{ 'en' if L == 'es' else 'es' }}" lang="{{ 'en' if L == 'es' else 'es' }}">{{ T.other_lang }}</a>{% for t, h in T.legal_links %}<a href="{{ h }}">{{ t }}</a>{% endfor %}</p>
   </div>
 </footer>
 

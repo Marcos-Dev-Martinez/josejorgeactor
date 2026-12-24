@@ -106,7 +106,7 @@ TEXTOS = {
     "mail_subject_brands": "Colaboración con Jose Jorge",
     "missing_direct": "Falta el email directo",
     "footer_line": "Actor en Valencia. Drama, comedia y sitcom en español, valenciano e inglés.",
-    "other_lang": "English version",
+    "other_lang": "English version", "legal_links": [("Aviso legal", "aviso-legal.html"), ("Privacidad y cookies", "privacidad.html")],
     "dock_label": "Accesos rápidos", "dock_reel": "Videobook", "dock_kit": "Kit", "dock_contact": "Contratar",
   },
   "en": {
@@ -189,7 +189,7 @@ TEXTOS = {
     "mail_subject_brands": "Collaboration with Jose Jorge",
     "missing_direct": "Direct email missing",
     "footer_line": "Spanish actor based in Valencia. Drama, comedy and sitcom in Spanish, Valencian and English.",
-    "other_lang": "Versión en español",
+    "other_lang": "Versión en español", "legal_links": [("Legal notice", "legal-notice.html"), ("Privacy and cookies", "privacy.html")],
     "dock_label": "Quick links", "dock_reel": "Showreel", "dock_kit": "Kit", "dock_contact": "Book him",
   },
 }
@@ -448,6 +448,29 @@ def render_pages(M):
         print("página", path.relative_to(ROOT), f"{len(html)/1024:.0f} KB")
 
 
+# Páginas legales: (nombre del texto en templates/legal/, idioma) -> (título, ruta). Los datos del titular, en data/site.json (legal)
+LEGALES = {("aviso", "es"): ("Aviso legal", "aviso-legal.html"), ("privacidad", "es"): ("Privacidad y cookies", "privacidad.html"),
+           ("aviso", "en"): ("Legal notice", "en/legal-notice.html"), ("privacidad", "en"): ("Privacy and cookies", "en/privacy.html")}
+
+
+def render_legales():
+    env = Environment(loader=FileSystemLoader(TPL), autoescape=True, trim_blocks=True, lstrip_blocks=True)
+    tpl = env.get_template("legal.html.j2")
+    y, m, dia = d["legal"]["actualizado"].split("-")
+    meses = {"es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+             "en": "January February March April May June July August September October November December".split()}
+    for (cual, L), (titulo, ruta) in LEGALES.items():
+        otro = "en" if L == "es" else "es"
+        mes = meses[L][int(m) - 1]
+        html = tpl.render(L=L, otro_L=otro, d=d, titulo=titulo, ruta=ruta, otra_ruta=LEGALES[(cual, otro)][1],
+                          base="" if L == "es" else "../", inicio="index.html" if PREVIEW else "./",
+                          host=urlparse(d["site_url"]).netloc, cuerpo=f"legal/{cual}-{L}.html",
+                          fecha=f"{int(dia)} de {mes} de {y}" if L == "es" else f"{int(dia)} {mes} {y}",
+                          enlaces=[(t, r.split("/")[-1]) for (c, l), (t, r) in LEGALES.items() if l == L])
+        (OUT / ruta).write_text(html)
+    print("páginas legales:", len(LEGALES))
+
+
 def chrome(args):
     subprocess.run([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
                     "--virtual-time-budget=4000", *args], check=True, capture_output=True, timeout=120)
@@ -631,6 +654,7 @@ def main():
     for old in ("bodoni.woff2", "hanken.woff2"):
         (OUT / "fonts" / old).unlink(missing_ok=True)
     render_pages(M)
+    render_legales()
     favicons()
     if not PREVIEW:
         render_cv_og(M)

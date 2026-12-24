@@ -1,12 +1,11 @@
 {
   "_nota": "Todos los datos de la web viven aquí. Para añadir un vídeo, una foto o un episodio, añade una entrada y ejecuta: python3 build.py. Los episodios del canal de Bugueados se añaden solos con tools/sync_youtube.py.",
-  "site_url": "https://marcos-dev-martinez.github.io/josejorgeactor",
-  "domain_pending": true,
+  "site_url": "https://josejorgeactor.com",
   "name": "Jose Jorge",
   "alternate_names": [
     "José Jorge"
   ],
-  "updated": "2026-12-12",
+  "updated": "2026-12-24",
   "ahora": {
     "es": "Rodando dos largometrajes y varios cortos, y disponible para nuevos proyectos.",
     "en": "Shooting two feature films and several shorts, and available for new projects."
@@ -940,5 +939,12 @@
     "es": "Selección oficial en Midnight Monster Club y Horrorhound TV (EE. UU.), Festival du Fantastique de Béziers (Francia), AJR Visión y Portmán Cinema (España).",
     "en": "Official selection at Midnight Monster Club and Horrorhound TV (USA), Festival du Fantastique de Béziers (France), AJR Visión and Portmán Cinema (Spain)."
   },
-  "dominio_previsto": "josejorgeactor.com"
+  "legal": {
+    "_nota": "Datos del aviso legal y de la página de privacidad. Son los mismos que en mariacarmensanchez.com. Los textos están en templates/legal/.",
+    "titular": "María Carmen Sánchez Martínez",
+    "domicilio": "Calle Valencia, 19, 2.º, pta. 7, 46119 Náquera (Valencia), España",
+    "domicilio_en": "Calle Valencia, 19, 2.º, pta. 7, 46119 Náquera (Valencia), Spain",
+    "email": "mariacarmensanchez.contacto@gmail.com",
+    "actualizado": "2026-12-24"
+  }
 }

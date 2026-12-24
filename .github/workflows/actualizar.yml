@@ -1,0 +1,56 @@
+# Mantiene la web viva sin tocar nada.
+#  - Cada día mira si hay vídeos nuevos en el canal de Bugueados y los añade.
+#  - Cada vez que se suben cambios, vuelve a montar la web.
+# Si docs/ cambia, guarda los cambios en el repositorio. GitHub Pages publica
+# docs/ solo, en un minuto.
+name: Actualizar la web
+
+on:
+  schedule:
+    - cron: "17 8 * * *"   # todos los días a las 9:17 (hora de España en invierno)
+  workflow_dispatch: {}      # botón «Run workflow» para lanzarlo a mano
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web
+  cancel-in-progress: false
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Instalar lo necesario
+        run: pip install -r requirements.txt
+
+      - name: Buscar vídeos nuevos de Bugueados
+        if: github.event_name != 'push'
+        run: python tools/sync_youtube.py
+
+      - name: Montar la web
+        run: python build.py --ci
+
+      - name: Guardar los cambios (GitHub Pages los publica solo)
+        run: |
+          git add -A data src docs
+          if git diff --cached --quiet; then
+            echo "Nada nuevo."
+          else
+            git config user.name "Actualizador de la web"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualización automática de la web"
+            git pull --rebase --autostash
+            git push
+          fi

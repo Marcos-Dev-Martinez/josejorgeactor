@@ -13,13 +13,13 @@
 - Self-tape: En 24 horas
 
 ## Enlaces principales
-- [Web oficial en español](https://marcos-dev-martinez.github.io/josejorgeactor/): vídeos, book, trayectoria y contacto
-- [Official website in English](https://marcos-dev-martinez.github.io/josejorgeactor/en/)
+- [Web oficial en español](https://josejorgeactor.com/): vídeos, book, trayectoria y contacto
+- [Official website in English](https://josejorgeactor.com/en/)
 - [Videobook en YouTube](https://www.youtube.com/watch?v=LpmYbZNvKSQ)
 - [IMDb](https://www.imdb.com/name/nm15232867/)
 - [Instagram](https://www.instagram.com/josejorgeofficial/)
 - [Canal de Bugueados en YouTube](https://www.youtube.com/@Bugueadospodcastvideo)
-- [CV en PDF](https://marcos-dev-martinez.github.io/josejorgeactor/descargas/cv-jose-jorge-es.pdf)
+- [CV en PDF](https://josejorgeactor.com/descargas/cv-jose-jorge-es.pdf)
 
 ## Contacto
 - Cine, series y teatro: María Carmen Sánchez, mariacarmensanchez.contacto@gmail.com, +34 610 457 712
@@ -93,4 +93,4 @@
 - Psicología y Sociología aplicada, con especialidad en Marketing y RR. PP.
 - Entrenamiento con las directoras de casting Tonucha Vidal, Eva Leira, Yolanda Serrano
 
-Actualizado: 2026-12-12
+Actualizado: 2026-12-24

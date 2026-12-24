@@ -2,7 +2,7 @@
 
 Web profesional de Jose Jorge, actor de drama y comedia y reportero de calle de Bugueados. Es una sola página con dos modos, Drama y Comedia, que se cambian con el botón de arriba. Está en español y en inglés (`/en/`).
 
-**Dirección:** https://marcos-dev-martinez.github.io/josejorgeactor/ hasta que se compre el dominio `josejorgeactor.com`. Para mandar a una marca directamente al modo comedia, se añade `?modo=comedia` al final de la dirección.
+**Dirección:** https://josejorgeactor.com. Para mandar a una marca directamente al modo comedia: https://josejorgeactor.com/?modo=comedia
 
 ## Tecnologías
 
@@ -25,6 +25,7 @@ Web profesional de Jose Jorge, actor de drama y comedia y reportero de calle de 
 docs/                Todo lo que se publica. Lo genera build.py: no se edita a mano
 data/site.json       TODO el contenido: vídeos, episodios, fotos, trayectoria, premios, contacto, dirección de la web
 templates/           La página (page.html.j2), estilos (site.css), código (site.js), CV y vista previa al compartir
+templates/legal/     Textos del aviso legal y de privacidad y cookies, en español e inglés
 build.py             Monta la web en docs/. Los textos fijos de la interfaz están aquí (TEXTOS)
 src/photos/          Fotos del book, originales
 src/posters/         Fotogramas de los vídeos, con el ID de YouTube como nombre
@@ -60,21 +61,30 @@ Lo normal es pedírselo a Claude: se le pasa el enlace de YouTube o las fotos, d
 
 **Quitar un episodio de Bugueados:** se añade su ID a la lista `ignorar` dentro de `bugueados`.
 
-## El dominio propio
+## El dominio
 
-Cuando se compre `josejorgeactor.com`:
+`josejorgeactor.com` está en DonDominio, a nombre de María Carmen, y se renueva solo cada diciembre. Apunta a GitHub Pages con estos registros en su zona DNS:
 
-1. En `data/site.json`, `site_url` pasa a `https://josejorgeactor.com`. Al montar la web se crea `docs/CNAME` y todas las direcciones (canonical, sitemap, CV, vista previa al compartir) cambian solas.
-2. En DonDominio, cuatro registros A de `@` a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y `www` como CNAME a `marcos-dev-martinez.github.io`.
-3. En GitHub, Settings → Pages: el dominio y «Enforce HTTPS».
+| Nombre | Tipo | Valor |
+|---|---|---|
+| `josejorgeactor.com` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153` |
+| `www.josejorgeactor.com` | CNAME | `marcos-dev-martinez.github.io` |
 
-La dirección de `github.io` redirige sola al dominio.
+La dirección con `www` y la de `github.io` redirigen solas al dominio. El archivo `docs/CNAME` le dice a GitHub qué dominio usar: lo crea `build.py` a partir de `site_url`, en `data/site.json`.
+
+## Aviso legal y privacidad
+
+Los datos del titular son los mismos que en mariacarmensanchez.com y están en `legal`, dentro de `data/site.json`. Si se añade a la web algo que recoja datos o use cookies (estadísticas, por ejemplo), hay que cambiar también `templates/legal/privacidad-es.html` y `privacidad-en.html`.
+
+## La actualización diaria
+
+`.github/workflows/actualizar.yml` se ejecuta cada día a las 9:17 (10:17 en verano). Lo que ha hecho se ve en la pestaña «Actions» del repositorio, y ahí mismo se puede lanzar a mano con «Run workflow». GitHub la pausa si el repositorio pasa 60 días sin ningún cambio; se vuelve a activar desde esa misma pestaña.
 
 ## Pendiente
 
-**De Jose Jorge:** confirmar el WhatsApp de marcas (ahora es +34 610 45 77 12, el mismo de María Carmen) · títulos de los dos largometrajes en rodaje, si se pueden decir · NIF y domicilio para el aviso legal y la política de privacidad, que esta web aún no tiene.
-
-**Después de publicar:** alta en Google Search Console y Bing Webmaster Tools enviando el `sitemap.xml` (mejor ya con el dominio), y enlazar la web desde IMDb, Instagram, el canal de Bugueados y la web de María Carmen.
+- El NIF del titular en el aviso legal: el art. 10 de la LSSI lo pide, y tampoco está en la web de María Carmen.
+- Alta en Google Search Console y Bing Webmaster Tools enviando el `sitemap.xml`.
+- Enlazar la web desde IMDb, Instagram, el canal de Bugueados y la web de María Carmen.
 
 ## Montar la web en el ordenador
 
