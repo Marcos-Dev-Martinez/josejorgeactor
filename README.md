@@ -67,7 +67,7 @@ Lo normal es pedírselo a Claude: se le pasa el enlace de YouTube o las fotos, d
 
 | Nombre | Tipo | Valor |
 |---|---|---|
-| `josejorgeactor.com` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153` |
+| `josejorgeactor.com` | ANAME | `marcos-dev-martinez.github.io` |
 | `www.josejorgeactor.com` | CNAME | `marcos-dev-martinez.github.io` |
 
 La dirección con `www` y la de `github.io` redirigen solas al dominio. El archivo `docs/CNAME` le dice a GitHub qué dominio usar: lo crea `build.py` a partir de `site_url`, en `data/site.json`.

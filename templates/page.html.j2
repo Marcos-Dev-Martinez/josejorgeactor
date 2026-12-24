@@ -199,7 +199,7 @@
       {% for e in C.episodes %}
       <li>
         <a class="ep ep--{{ loop.cycle('y', 'p') }}" href="https://www.youtube.com/watch?v={{ e.yt }}" data-yt="{{ e.yt }}" data-title="{{ e.title }}">
-          <span class="ep__media">{{ pic(e.img, "(max-width: 760px) 70vw, 240px", "") }}<span class="ep__dur">{{ e.dur }}</span>{% if e.nuevo %}<span class="ep__new">{{ T.nuevo }}</span>{% endif %}</span>
+          <span class="ep__media">{{ pic(e.img, "(max-width: 760px) 70vw, 240px", "") }}{% if e.dur %}<span class="ep__dur">{{ e.dur }}</span>{% endif %}{% if e.nuevo %}<span class="ep__new">{{ T.nuevo }}</span>{% endif %}</span>
           <span class="ep__body"><time class="ep__date" datetime="{{ e.date }}">{{ e.date_txt }}</time><span class="ep__t" lang="es">{{ e.title }}</span></span>
         </a>
       </li>

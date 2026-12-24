@@ -80,13 +80,53 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def duracion(vid):
+def a_segundos(txt):
+    """«1:02:03» -> 3723"""
+    n = 0
+    for p in txt.split(":"):
+        n = n * 60 + int(p)
+    return n
+
+
+def leer_canal(html):
+    """Duración de cada vídeo según la página del canal: {id: segundos}. La etiqueta va siempre tras la miniatura del vídeo."""
+    out, vid = {}, None
+    for m in re.finditer(r'ytimg\.com(?:/|\\/)vi(?:/|\\/)([\w-]{11})|"(?:text|simpleText)":"((?:\d+:)?\d+:\d{2})"', html):
+        if m.group(1):
+            vid = m.group(1)
+        elif vid:
+            out.setdefault(vid, a_segundos(m.group(2)))
+    return out
+
+
+CANAL = {}
+
+
+def duracion(vid, channel_id):
+    """Segundos que dura el vídeo, o 0 si YouTube no lo dice (se vuelve a intentar en la siguiente ejecución)."""
     try:
         html = get(f"https://www.youtube.com/watch?v={vid}")
         m = re.search(r'"lengthSeconds":"(\d+)"', html)
-        return int(m.group(1)) if m else 0
-    except Exception:
-        return 0
+        if m:
+            return int(m.group(1))
+        m = re.search(r'itemprop="duration" content="PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?"', html)
+        if m and any(m.groups()):
+            h, mi, se = (int(x or 0) for x in m.groups())
+            return h * 3600 + mi * 60 + se
+    except Exception as e:
+        print("aviso: la página del vídeo no responde:", vid, e)
+    if not CANAL:
+        try:
+            CANAL.update(leer_canal(get(f"https://www.youtube.com/channel/{channel_id}/videos")))
+            print("duraciones leídas de la página del canal:", len(CANAL))
+        except Exception as e:
+            print("aviso: la página del canal no responde:", e)
+        CANAL.setdefault("", 0)  # no repetir la consulta
+    return CANAL.get(vid, 0)
+
+
+def guardar(d):
+    DATA.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
 
 
 def fotograma(vid):
@@ -109,6 +149,7 @@ def main():
     dry = "--dry" in sys.argv
     d = json.loads(DATA.read_text())
     bug = d["bugueados"]
+    ignorados = len(bug.get("ignorar", []))
     known = {e["yt"] for e in bug["episodes"]} | set(bug.get("ignorar", []))
     feed = get(f"https://www.youtube.com/feeds/videos.xml?channel_id={bug['channel_id']}")
     root = ET.fromstring(feed)
@@ -123,17 +164,24 @@ def main():
             bug.setdefault("ignorar", []).append(vid)
             print("short, se ignora:", vid, titulo)
             continue
-        ep = {"yt": vid, "title": limpiar_titulo(titulo), "dur": duracion(vid), "date": fecha}
+        ep = {"yt": vid, "title": limpiar_titulo(titulo), "dur": duracion(vid, bug["channel_id"]), "date": fecha}
         if not dry:
             fotograma(vid)
         nuevos.append(ep)
         print("nuevo:", ep)
-    if nuevos and not dry:
-        bug["episodes"] = sorted(bug["episodes"] + nuevos, key=lambda e: e["date"], reverse=True)
-        d["updated"] = datetime.date.today().isoformat()
-        DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1))
-    elif not dry and bug.get("ignorar"):
-        DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    # Vídeos que entraron sin duración: se vuelve a intentar
+    completados = 0
+    for e in bug["episodes"]:
+        if not e.get("dur"):
+            e["dur"] = duracion(e["yt"], bug["channel_id"])
+            completados += bool(e["dur"])
+            print("duración de", e["yt"], "->", e["dur"] or "sigue sin saberse")
+    if not dry:
+        if nuevos:
+            bug["episodes"] = sorted(bug["episodes"] + nuevos, key=lambda e: e["date"], reverse=True)
+            d["updated"] = datetime.date.today().isoformat()
+        if nuevos or completados or len(bug.get("ignorar", [])) != ignorados:
+            guardar(d)
     print(f"{len(nuevos)} vídeo(s) nuevo(s)")
 
 

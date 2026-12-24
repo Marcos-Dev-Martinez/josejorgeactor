@@ -274,7 +274,10 @@ TEXTOS["en"].update({
 
 
 def dur_txt(s):
+    """Duración para leer. Vacía si aún no se sabe (YouTube no siempre la da a la primera)."""
     s = int(s or 0)
+    if not s:
+        return ""
     if s >= 3600:
         return f"{s // 3600} h" if s % 3600 < 300 else f"{s // 3600} h {s % 3600 // 60} min"
     return f"{s // 60}:{s % 60:02d}"
@@ -421,7 +424,7 @@ def jsonld(L, canonical):
             "@type": "VideoObject", "@id": f"{site}/#video-{v['yt']}",
             "name": v["name"], "description": v["desc"],
             "thumbnailUrl": [f"https://i.ytimg.com/vi/{v['yt']}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{v['yt']}/hqdefault.jpg"],
-            "uploadDate": v["date"], "duration": dur_iso(v["dur"]),
+            "uploadDate": v["date"], **({"duration": dur_iso(v["dur"])} if v["dur"] else {}),
             "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "url": f"https://www.youtube.com/watch?v={v['yt']}",
             "inLanguage": "es", "actor": {"@id": f"{site}/#person"},
         })
@@ -520,7 +523,8 @@ def extras():
             vids += (f"    <video:video>\n      <video:thumbnail_loc>https://i.ytimg.com/vi/{v['yt']}/hqdefault.jpg</video:thumbnail_loc>\n"
                      f"      <video:title>{x(v['name'])}</video:title>\n      <video:description>{x(v['desc'])}</video:description>\n"
                      f"      <video:player_loc>https://www.youtube.com/embed/{v['yt']}</video:player_loc>\n"
-                     f"      <video:duration>{int(v['dur'])}</video:duration>\n      <video:publication_date>{v['date']}</video:publication_date>\n    </video:video>\n")
+                     + (f"      <video:duration>{int(v['dur'])}</video:duration>\n" if v["dur"] else "") +
+                     f"      <video:publication_date>{v['date']}</video:publication_date>\n    </video:video>\n")
         urls += (f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{d['updated']}</lastmod>\n"
                  f"    <xhtml:link rel=\"alternate\" hreflang=\"es\" href=\"{site}/\"/>\n"
                  f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{site}/en/\"/>\n"
@@ -539,7 +543,7 @@ def extras():
         return f"- {c['year'] or ''} *{c['title']}* ({', '.join(bits)})"
     ficha = "\n".join(f"- {f['es'][0]}: {f['es'][1]}" for f in d["ficha"])
     vids = "\n".join(f"- [{v['title']['es']}](https://www.youtube.com/watch?v={v['yt']}): {v['meta']['es']}, {dur_txt(v['dur'])}" for v in d["videos"])
-    eps = "\n".join(f"- {e['date']} [{e['title']}](https://www.youtube.com/watch?v={e['yt']}), {dur_txt(e['dur'])}"
+    eps = "\n".join(f"- {e['date']} [{e['title']}](https://www.youtube.com/watch?v={e['yt']})" + (f", {dur_txt(e['dur'])}" if e["dur"] else "")
                     for e in sorted(d["bugueados"]["episodes"], key=lambda e: e["date"], reverse=True))
     prem = "\n".join(f"- {p['award']['es']}, {p['fest']} ({p['pais']['es']}), por {p['film']}" for p in d["premios"])
     llms = f"""# Jose Jorge
