@@ -3,7 +3,8 @@
 <p>As required by article 10 of the Spanish Information Society Services Act (Law 34/2002, LSSI), these are the details of the owner of this website:</p>
 <dl>
 <dt>Owner</dt><dd>{{ d.legal.titular }}, Jose Jorge's agent</dd>
-<dt>Address</dt><dd>{{ d.legal.domicilio_en }}</dd>
+{% if nif %}<dt>Tax ID (NIF)</dt><dd>{{ nif }}</dd>
+{% endif %}<dt>Address</dt><dd>{{ d.legal.domicilio_en }}</dd>
 <dt>Email</dt><dd><a href="mailto:{{ d.legal.email }}">{{ d.legal.email }}</a></dd>
 <dt>Website</dt><dd>{{ host }}</dd>
 </dl>

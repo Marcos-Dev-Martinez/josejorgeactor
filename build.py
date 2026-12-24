@@ -459,13 +459,16 @@ LEGALES = {("aviso", "es"): ("Aviso legal", "aviso-legal.html"), ("privacidad", 
 def render_legales():
     env = Environment(loader=FileSystemLoader(TPL), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     tpl = env.get_template("legal.html.j2")
+    # NIF del titular: solo sale en las páginas legales si alguien lo escribe en data/nif.txt
+    f_nif = ROOT / "data" / "nif.txt"
+    nif = f_nif.read_text(encoding="utf-8-sig").strip() if f_nif.exists() else ""
     y, m, dia = d["legal"]["actualizado"].split("-")
     meses = {"es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
              "en": "January February March April May June July August September October November December".split()}
     for (cual, L), (titulo, ruta) in LEGALES.items():
         otro = "en" if L == "es" else "es"
         mes = meses[L][int(m) - 1]
-        html = tpl.render(L=L, otro_L=otro, d=d, titulo=titulo, ruta=ruta, otra_ruta=LEGALES[(cual, otro)][1],
+        html = tpl.render(L=L, otro_L=otro, d=d, nif=nif, titulo=titulo, ruta=ruta, otra_ruta=LEGALES[(cual, otro)][1],
                           base="" if L == "es" else "../", inicio="index.html" if PREVIEW else "./",
                           host=urlparse(d["site_url"]).netloc, cuerpo=f"legal/{cual}-{L}.html",
                           fecha=f"{int(dia)} de {mes} de {y}" if L == "es" else f"{int(dia)} {mes} {y}",

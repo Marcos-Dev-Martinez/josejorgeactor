@@ -76,7 +76,7 @@ La dirección con `www` y la de `github.io` redirigen solas al dominio. El archi
 
 ## Aviso legal y privacidad
 
-Los datos del titular son los mismos que en mariacarmensanchez.com y están en `legal`, dentro de `data/site.json`. Si se añade a la web algo que recoja datos o use cookies (estadísticas, por ejemplo), hay que cambiar también `templates/legal/privacidad-es.html` y `privacidad-en.html`.
+Los datos del titular son los mismos que en mariacarmensanchez.com y están en `legal`, dentro de `data/site.json`. El NIF sale en esas páginas solo si se escribe en `data/nif.txt`; con el archivo vacío no aparece. Si se añade a la web algo que recoja datos o use cookies (estadísticas, por ejemplo), hay que cambiar también `templates/legal/privacidad-es.html` y `privacidad-en.html`.
 
 ## La actualización diaria
 
