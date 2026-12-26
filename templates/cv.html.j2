@@ -39,13 +39,15 @@ td.r{text-align:right;width:40mm}
 cite{font:italic 500 10.5pt/1.2 B,serif}
 .k{color:#5a5048;font-size:7.8pt}
 .note{color:#5a5048;font-size:7.6pt}
+tr:has(+ .n) td{padding-bottom:0}
+.n td{border-top:0;padding-top:0}
 .fine{color:#5a5048;font-size:7.6pt;margin:2mm 0 0}
 .foot{position:absolute;left:61mm;right:12mm;top:288mm;font-size:7.6pt;color:#5a5048;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
 <div class="top">
-  <img src="{{ img }}/largo-2-960.jpg" alt="">
+  <img src="{{ img }}/largo-1-rec-960.jpg" alt="">
   <div class="id">
     <h1>JOSE JORGE</h1>
     <p class="tag">{{ d.tagline[L] }}</p>
@@ -71,9 +73,10 @@ cite{font:italic 500 10.5pt/1.2 B,serif}
     {% for c in d.credits | selectattr('cat', 'equalto', cat) | sort(attribute='year', reverse=True) %}
       <tr>
         <td class="y">{{ c.year or '' }}</td>
-        <td><cite>{{ c.title }}</cite><br><span class="k">{{ c.kind[L] }}{% if c.status %}, {{ c.status[L] }}{% endif %}</span>{% if c.note_short %}<br><span class="note">{{ c.note_short[L] }}</span>{% endif %}</td>
+        <td><cite>{{ c.title }}</cite><br><span class="k">{{ c.kind[L] }}{% if c.status %}, {{ c.status[L] }}{% endif %}</span></td>
         <td class="r">{% if c.role %}<b>{{ c.role[L] if c.role is mapping else c.role }}</b><br>{% endif %}{% if c.roletype %}{{ c.roletype[L] }}{% endif %}{% if c.director %}<br>{{ T.dir }} {{ c.director }}{% endif %}</td>
       </tr>
+      {% if c.note_short %}<tr class="n"><td></td><td colspan="2" class="note">{{ c.note_short[L] }}</td></tr>{% endif %}
     {% endfor %}
     </table>
     {% endfor %}
