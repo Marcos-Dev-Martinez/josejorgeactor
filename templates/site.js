@@ -51,7 +51,9 @@
     var a = items[at], img = $(".visor__fig img", visor);
     img.src = a.getAttribute("data-full");
     img.alt = a.getAttribute("data-alt") || "";
-    $(".visor__dl", visor).href = a.getAttribute("href");
+    var dl = $(".visor__dl", visor);
+    dl.href = a.getAttribute("href");
+    dl.textContent = a.getAttribute("data-dl");
   }
   if (visor && visor.showModal && items.length) {
     items.forEach(function(a, i){

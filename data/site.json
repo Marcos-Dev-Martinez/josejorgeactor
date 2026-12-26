@@ -119,32 +119,81 @@
       "alt": {
         "es": "Jose Jorge, primer plano serio con el pelo largo suelto",
         "en": "Jose Jorge, serious close-up with long loose hair"
-      },
-      "layout": "a"
+      }
     },
     {
       "id": "recogido-1",
       "alt": {
         "es": "Jose Jorge sonriendo, sentado sobre una caja de madera, con moño",
         "en": "Jose Jorge smiling, seated on a wooden crate, hair in a bun"
-      },
-      "layout": "b"
+      }
     },
     {
       "id": "largo-3",
       "alt": {
         "es": "Jose Jorge de tres cuartos, mirando fuera de cámara",
         "en": "Jose Jorge in three-quarter view, looking off camera"
-      },
-      "layout": "c"
+      }
     },
     {
       "id": "entero-1",
       "alt": {
         "es": "Jose Jorge de cuerpo entero con jersey granate",
         "en": "Jose Jorge full length in a burgundy sweater"
+      }
+    },
+    {
+      "id": "largo-5",
+      "alt": {
+        "es": "Jose Jorge con el pelo largo suelto y sudadera negra, contra una pared blanca",
+        "en": "Jose Jorge with long loose hair and a black hoodie, against a white wall"
       },
-      "layout": "d"
+      "recorte": [
+        0.3125,
+        0.2747,
+        0.982,
+        1
+      ]
+    },
+    {
+      "id": "largo-6",
+      "alt": {
+        "es": "Jose Jorge con los brazos cruzados y jersey granate",
+        "en": "Jose Jorge with arms crossed, in a burgundy sweater"
+      },
+      "recorte": [
+        0.15,
+        0,
+        0.9,
+        1
+      ]
+    },
+    {
+      "id": "recogido-7",
+      "alt": {
+        "es": "Jose Jorge con el pelo recogido y sudadera negra, contra una pared blanca",
+        "en": "Jose Jorge with his hair tied back and a black hoodie, against a white wall"
+      },
+      "recorte": [
+        0.141,
+        0.2968,
+        0.844,
+        1
+      ]
+    },
+    {
+      "id": "entero-4",
+      "alt": {
+        "es": "Jose Jorge de cuerpo entero con jersey granate, mirando a un lado",
+        "en": "Jose Jorge full length in a burgundy sweater, looking to one side"
+      }
+    },
+    {
+      "id": "recogido-2",
+      "alt": {
+        "es": "Jose Jorge serio, con moño, sentado sobre una caja",
+        "en": "Jose Jorge, serious, hair in a bun, seated on a crate"
+      }
     },
     {
       "id": "largo-4-silla",
@@ -152,15 +201,7 @@
         "es": "Jose Jorge apoyado en una silla, mirada a cámara",
         "en": "Jose Jorge leaning on a chair, looking at camera"
       },
-      "layout": "e"
-    },
-    {
-      "id": "recogido-2",
-      "alt": {
-        "es": "Jose Jorge serio, con moño, sentado sobre una caja",
-        "en": "Jose Jorge, serious, hair in a bun, seated on a crate"
-      },
-      "layout": "f"
+      "solo_kit": true
     },
     {
       "id": "largo-4-suelo",
@@ -168,7 +209,7 @@
         "es": "Jose Jorge sentado en el suelo con jersey granate",
         "en": "Jose Jorge sitting on the floor in a burgundy sweater"
       },
-      "layout": "g"
+      "solo_kit": true
     }
   ],
   "credits": [

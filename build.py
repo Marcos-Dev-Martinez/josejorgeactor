@@ -51,7 +51,7 @@ TEXTOS = {
     "book_title": "Book",
     "book_lead": "Fotos actuales. Toca una para verla grande o descargarla en alta resolución.",
     "kit_contents": "Las 7 fotos en alta y el CV en PDF, en un solo archivo.",
-    "viewer_label": "Visor de fotos", "viewer_download": "Descargar en alta", "close": "Cerrar", "prev": "Anterior", "next": "Siguiente",
+    "viewer_label": "Visor de fotos", "viewer_download": "Descargar en alta", "viewer_download_baja": "Descargar foto", "close": "Cerrar", "prev": "Anterior", "next": "Siguiente",
     "cv_title": "Trayectoria",
     "cv_lead": "Cine, teatro y radio, de lo más reciente a lo más antiguo.",
     "filter_label": "Filtrar por medio", "f_all": "Todo", "f_cine": "Cine", "f_teatro": "Teatro", "f_radio": "Radio y podcast",
@@ -134,7 +134,7 @@ TEXTOS = {
     "book_title": "Headshots",
     "book_lead": "Current photos. Tap one to see it large or download it in high resolution.",
     "kit_contents": "All 7 high-resolution photos and the CV as a PDF, in one file.",
-    "viewer_label": "Photo viewer", "viewer_download": "Download high-res", "close": "Close", "prev": "Previous", "next": "Next",
+    "viewer_label": "Photo viewer", "viewer_download": "Download high-res", "viewer_download_baja": "Download photo", "close": "Close", "prev": "Previous", "next": "Next",
     "cv_title": "Credits",
     "cv_lead": "Film, theatre and radio, most recent first.",
     "filter_label": "Filter by medium", "f_all": "All", "f_cine": "Film", "f_teatro": "Theatre", "f_radio": "Radio and podcast",
@@ -441,10 +441,17 @@ def render_pages(M):
     from markupsafe import Markup
     for L, base, path in [("es", "", OUT / "index.html"), ("en", "../", OUT / "en" / "index.html")]:
         T = dict(TEXTOS[L]); T["kit_contents"] = T["kit_contents"].format(n=len(d["photos"]))
+        # Book visible (las fotos con "solo_kit" van en el kit pero no se ven) y hueco que ocupa el botón del kit
+        book = [p for p in d["photos"] if not p.get("solo_kit")]
+        # «En alta» solo si es verdad: se ajusta solo cuando se cambia una foto pequeña por su original
+        baja = {p["id"] for p in book if M[p["id"]]["sizes"][-1][0] < 960}
+        if baja:
+            T["kit_contents"] = T["kit_contents"].replace(" fotos en alta", " fotos").replace(" high-resolution photos", " photos")
+        hueco = {c: c - len(book) % c for c in (5, 4, 2)}
         canonical = d["site_url"] + ("/" if L == "es" else "/en/")
         other = "en/" if L == "es" else "../"
         css = css_tpl.render(base=base)
-        html = tpl.render(L=L, T=T, d=d, M=M, C=contexto(L, M), base=base, canonical=canonical, other_url=other,
+        html = tpl.render(L=L, T=T, d=d, M=M, book=book, hueco=hueco, baja=baja, C=contexto(L, M), base=base, canonical=canonical, other_url=other,
                           preview=PREVIEW, css=Markup(css), js=Markup(js), jsonld=Markup(jsonld(L, canonical)))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html)
@@ -637,7 +644,7 @@ def kit():
 
     with zipfile.ZipFile(z, "w", zipfile.ZIP_STORED) as k:
         for p in d["photos"]:
-            f = OUT / "descargas" / f"jose-jorge-{p['id']}.jpg"
+            f = (STATIC / "kit" if p.get("solo_kit") else OUT / "descargas") / f"jose-jorge-{p['id']}.jpg"
             meter(k, f"Jose Jorge - fotos/{f.name}", f.read_bytes())
         for L in ("es", "en"):
             meter(k, f"cv-jose-jorge-{L}.pdf", (OUT / "descargas" / f"cv-jose-jorge-{L}.pdf").read_bytes())

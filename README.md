@@ -57,7 +57,7 @@ Lo normal es pedírselo a Claude: se le pasa el enlace de YouTube o las fotos, d
 - Con `"poster": "yt"` usa `src/posters/ID_DE_YOUTUBE.jpg`, que tiene que ser un fotograma del vídeo. Con `"photo:largo-2"` usa una foto del book.
 - Las escenas de la agencia están **ocultas** en YouTube, y los vídeos ocultos no salen en el canal, así que estas no entran solas.
 
-**Una foto nueva:** el JPG va en `src/photos/` y se añade a `photos` en `data/site.json` con su texto alternativo en los dos idiomas. Entra sola en el book y en el kit de casting.
+**Una foto nueva:** el JPG va en `src/photos/` y se añade a `photos` en `data/site.json` con su texto alternativo en los dos idiomas. Entra sola en el book y en el kit de casting. Con `"solo_kit": true` va en el kit pero no se ve en la web. Con `"recorte": [x0, y0, x1, y1]` (de 0 a 1) se elige el encuadre de la cuadrícula; el visor y la descarga dan la foto entera.
 
 **Quitar un episodio de Bugueados:** se añade su ID a la lista `ignorar` dentro de `bugueados`.
 

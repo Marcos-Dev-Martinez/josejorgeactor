@@ -18,6 +18,7 @@ OUT = ROOT / "docs" / "img"
 DL = ROOT / "docs" / "descargas"
 OUT.mkdir(parents=True, exist_ok=True)
 DL.mkdir(parents=True, exist_ok=True)
+KIT = ROOT / "static" / "kit"   # fotos que solo van en el kit: no se publican sueltas
 SRGB = ImageCms.createProfile("sRGB")
 MANIFEST = OUT / "manifest.json"
 
@@ -54,8 +55,7 @@ def bn(im):
 
 def save_set(im, base, widths, avif_q=50, jpg_q=80, alpha=False):
     made = []
-    for w in widths:
-        w = min(w, im.width)
+    for w in dict.fromkeys(min(w, im.width) for w in widths):
         h = round(im.height * w / im.width)
         r = im.resize((w, h), Image.LANCZOS)
         r.save(OUT / f"{base}-{w}.avif", quality=avif_q, speed=6)
@@ -90,7 +90,23 @@ def main():
         print("imagen", key)
 
     # Book y descargas en alta
+    visibles = [p for p in data["photos"] if not p.get("solo_kit")]
     for p in data["photos"]:
+        if not p.get("solo_kit"):
+            continue
+        f = KIT / f"jose-jorge-{p['id']}.jpg"
+        if not f.exists():
+            KIT.mkdir(parents=True, exist_ok=True)
+            im = load(SRC / "photos" / f"{p['id']}.jpg")
+            im.thumbnail((2400, 2400), Image.LANCZOS)
+            im.save(f, quality=86, progressive=True, optimize=True)
+            print("solo kit", f.name)
+    ok = {f"jose-jorge-{p['id']}.jpg" for p in visibles}
+    for f in DL.glob("jose-jorge-*.jpg"):
+        if f.name not in ok:
+            f.unlink()
+            print("retirada", f.name)
+    for p in visibles:
         src = SRC / "photos" / f"{p['id']}.jpg"
         def make(src=src, p=p):
             im = load(src)
@@ -98,6 +114,13 @@ def main():
             dl.save(DL / f"jose-jorge-{p['id']}.jpg", quality=86, progressive=True, optimize=True)
             return {"sizes": save_set(im, p["id"], [480, 960, 1440]), "ratio": im.width / im.height}
         job(p["id"], src, make)
+        # Encuadre para la cuadrícula: [x0, y0, x1, y1] en tanto por uno. El visor y la descarga dan la foto entera.
+        if p.get("recorte"):
+            def make_rec(src=src, p=p):
+                im = load(src); W, H = im.size; x0, y0, x1, y1 = p["recorte"]
+                im = im.crop((round(x0 * W), round(y0 * H), round(x1 * W), round(y1 * H)))
+                return {"sizes": save_set(im, p["id"] + "-rec", [480, 960]), "ratio": im.width / im.height}
+            job(p["id"] + "-rec", src, make_rec, extra=str(p["recorte"]))
 
     # Portada drama: Pelo Largo 1 en blanco y negro
     src = SRC / "photos" / "largo-1.jpg"
