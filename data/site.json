@@ -115,6 +115,19 @@
   "escenas": [],
   "photos": [
     {
+      "id": "largo-1",
+      "alt": {
+        "es": "Jose Jorge, retrato principal con el pelo largo y jersey granate, mirada a cámara",
+        "en": "Jose Jorge, main headshot with long hair and a burgundy sweater, looking at camera"
+      },
+      "recorte": [
+        0.177,
+        0.0637,
+        0.854,
+        0.9518
+      ]
+    },
+    {
       "id": "largo-2",
       "alt": {
         "es": "Jose Jorge, primer plano serio con el pelo largo suelto",
@@ -182,18 +195,19 @@
       ]
     },
     {
-      "id": "entero-4",
-      "alt": {
-        "es": "Jose Jorge de cuerpo entero con jersey granate, mirando a un lado",
-        "en": "Jose Jorge full length in a burgundy sweater, looking to one side"
-      }
-    },
-    {
       "id": "recogido-2",
       "alt": {
         "es": "Jose Jorge serio, con moño, sentado sobre una caja",
         "en": "Jose Jorge, serious, hair in a bun, seated on a crate"
       }
+    },
+    {
+      "id": "entero-4",
+      "alt": {
+        "es": "Jose Jorge de cuerpo entero con jersey granate, mirando a un lado",
+        "en": "Jose Jorge full length in a burgundy sweater, looking to one side"
+      },
+      "solo_kit": true
     },
     {
       "id": "largo-4-silla",
